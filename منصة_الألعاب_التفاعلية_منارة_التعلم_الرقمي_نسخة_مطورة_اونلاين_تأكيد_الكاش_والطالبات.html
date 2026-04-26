@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>منصة الألعاب التفاعلية المطوّرة .. منارة التعلم الرقمي</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ac1:#22c55e;--ac2:#06b6d4;--ac3:#facc15;--danger:#ef4444;--ok:#10b981;
+  --bg:#07110d;--panel:rgba(15,23,42,.86);--panel2:rgba(30,41,59,.92);--border:rgba(148,163,184,.26);
+  --text:#f8fafc;--muted:#cbd5e1;--shadow:0 22px 70px rgba(0,0,0,.30);
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);direction:rtl;
+  background:radial-gradient(circle at top right,rgba(34,197,94,.30),transparent 30%),
+             radial-gradient(circle at bottom left,rgba(6,182,212,.22),transparent 36%),
+             linear-gradient(135deg,#07110d,#0f172a 52%,#052e16);
+  background-attachment:fixed;overflow-x:hidden;
+}
+body.theme-nature{--ac1:#22c55e;--ac2:#06b6d4;--ac3:#facc15}
+body.theme-ocean{--ac1:#06b6d4;--ac2:#38bdf8;--ac3:#a5f3fc}
+body.theme-sun{--ac1:#f59e0b;--ac2:#fb923c;--ac3:#fde68a}
+body.theme-royal{--ac1:#a78bfa;--ac2:#c084fc;--ac3:#f0abfc}
+body.theme-rose{--ac1:#fb7185;--ac2:#f472b6;--ac3:#fecdd3}
+body.theme-slate{--ac1:#94a3b8;--ac2:#38bdf8;--ac3:#f8fafc}
+body.bg-forest{background:radial-gradient(circle at top right,rgba(34,197,94,.35),transparent 32%),radial-gradient(circle at bottom left,rgba(132,204,22,.20),transparent 38%),linear-gradient(135deg,#052e16,#0f172a 58%,#064e3b)}
+body.bg-sky{background:radial-gradient(circle at top right,rgba(56,189,248,.35),transparent 32%),radial-gradient(circle at bottom left,rgba(125,211,252,.20),transparent 38%),linear-gradient(135deg,#082f49,#0f172a 58%,#075985)}
+body.bg-desert{background:radial-gradient(circle at top right,rgba(245,158,11,.32),transparent 32%),radial-gradient(circle at bottom left,rgba(251,191,36,.18),transparent 38%),linear-gradient(135deg,#431407,#111827 58%,#713f12)}
+body.bg-night{background:radial-gradient(circle at top right,rgba(129,140,248,.28),transparent 32%),radial-gradient(circle at bottom left,rgba(14,165,233,.16),transparent 38%),linear-gradient(135deg,#020617,#111827 60%,#312e81)}
+body.custom-bg{background-image:var(--custom-bg-image)!important;background-color:var(--custom-bg-color)!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+body.custom-bg::before{content:"";position:fixed;inset:0;background:rgba(2,6,23,.56);z-index:-1;pointer-events:none}
+#app{width:min(1200px,96vw);margin:0 auto;padding:16px 0 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 14px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--ac1),var(--ac2));display:grid;place-items:center;font-size:29px;box-shadow:0 16px 40px rgba(0,0,0,.25);overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
+.brand h1{font-size:25px;font-weight:900;color:var(--ac3);line-height:1.25}.brand p{font-size:14px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn,.icon-btn{border:none;border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:900;cursor:pointer;transition:.18s;color:#06121b;background:var(--ac1);font-size:14px}.icon-btn{width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:19px}.btn:hover,.icon-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.secondary,.icon-btn.secondary{background:var(--panel2);border:1px solid var(--border);color:var(--text)}.btn.danger{background:var(--danger);color:white}.btn.ok{background:var(--ok);color:#04130e}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}.btn.small{padding:7px 10px;border-radius:11px;font-size:12px}
+.tabs{display:flex;gap:8px;background:rgba(2,6,23,.35);border:1px solid var(--border);padding:8px;border-radius:20px;margin-bottom:16px;backdrop-filter:blur(10px);overflow-x:auto}
+.tab-btn{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:900;font-size:14px;border-radius:14px;padding:12px 14px;cursor:pointer;white-space:nowrap}.tab-btn.active{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#06121b}.tab-btn:hover:not(.active){background:rgba(148,163,184,.12);color:white}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.card h2,.card h3{color:var(--ac3);font-weight:900;margin-bottom:12px}.card h2{font-size:25px}.card h3{font-size:18px}.muted{color:var(--muted);font-size:14px;line-height:1.8}.center{text-align:center}.hidden{display:none!important}
+input,textarea,select{width:100%;border:1px solid var(--border);background:rgba(15,23,42,.93);color:var(--text);border-radius:14px;padding:11px 13px;font-family:inherit;font-size:15px;outline:none}textarea{min-height:95px;resize:vertical;line-height:1.65}input:focus,textarea:focus,select:focus{border-color:var(--ac1);box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+label{font-size:13px;color:var(--muted);font-weight:900;margin-bottom:6px;display:block}.field{margin-bottom:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);background:rgba(15,23,42,.62);border-radius:16px;padding:12px;margin-bottom:9px}.switch-row input{width:auto;accent-color:var(--ac1)}
+.game-card{min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,rgba(15,23,42,.86),rgba(30,41,59,.78));position:relative;overflow:hidden}.game-card::after{content:attr(data-icon);position:absolute;left:20px;bottom:8px;font-size:90px;opacity:.11;pointer-events:none}.game-cover{height:128px;margin:-20px -20px 16px;border-radius:24px 24px 18px 18px;background:linear-gradient(135deg,rgba(34,197,94,.24),rgba(6,182,212,.18));border-bottom:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.game-cover img{width:100%;height:100%;object-fit:cover;display:block}.game-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.05),rgba(2,6,23,.38));pointer-events:none}.game-cover-placeholder{font-size:58px;opacity:.92;filter:drop-shadow(0 12px 22px rgba(0,0,0,.32))}.game-title-row{display:flex;align-items:center;gap:10px}.game-icon-img{width:48px;height:48px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(0,0,0,.25);flex:0 0 auto}.game-icon-emoji{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac1),var(--ac2));font-size:26px;box-shadow:0 10px 24px rgba(0,0,0,.22);flex:0 0 auto}.game-title{font-size:24px;font-weight:900;color:var(--ac3);line-height:1.35}.game-meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pill,.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(15,23,42,.76);border:1px solid var(--border);border-radius:999px;padding:7px 11px;color:var(--muted);font-weight:900;font-size:12px}.badge{color:#bbf7d0;background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.34)}
+.splash{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}.hero{position:relative;overflow:hidden;min-height:380px;background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(6,182,212,.18)),var(--panel);border-radius:30px;border:1px solid var(--border);padding:34px;box-shadow:var(--shadow)}
+.hero::after{content:attr(data-icon);position:absolute;left:28px;bottom:18px;font-size:126px;opacity:.16;transform:rotate(-12deg)}.hero h2{font-size:42px;line-height:1.25;color:var(--ac3);font-weight:900;margin-bottom:12px}.hero p{font-size:18px;color:#e2e8f0;line-height:1.9;margin-bottom:22px}
+.progress-wrap{height:11px;background:rgba(148,163,184,.16);border-radius:999px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--ac1),var(--ac2));border-radius:999px;transition:.4s}.quiz-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.meta-box{background:rgba(15,23,42,.70);border:1px solid var(--border);border-radius:18px;padding:12px;text-align:center}.meta-box strong{display:block;color:var(--ac3);font-size:19px}.meta-box span{font-size:12px;color:var(--muted);font-weight:900}
+.timer-ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(var(--ac1) var(--timerDeg,360deg),rgba(148,163,184,.18) 0);position:relative}.timer-ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(15,23,42,.96)}.timer-ring b{position:relative;z-index:1;color:var(--ac3);font-size:22px}
+.question-box{font-size:23px;font-weight:900;line-height:1.85;background:rgba(15,23,42,.75);border:1px solid var(--border);border-radius:24px;padding:22px;margin-bottom:14px;white-space:pre-line}.question-img{width:100%;max-height:300px;object-fit:contain;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.04);margin-top:12px}.type-badge{display:inline-block;margin-bottom:10px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#06121b;font-weight:900;font-size:15px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.option{display:flex;gap:12px;align-items:center;text-align:right;background:rgba(30,41,59,.90);border:2px solid var(--border);border-radius:20px;padding:20px 22px;cursor:pointer;min-height:98px;transition:.18s}.option:hover{border-color:var(--ac2);transform:translateY(-2px);background:rgba(51,65,85,.96)}.option.disabled{pointer-events:none}.option.correct{border-color:#22c55e;background:rgba(5,46,22,.90)}.option.wrong{border-color:#ef4444;background:rgba(69,10,10,.90)}
+.letter{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(148,163,184,.20);font-weight:900;color:var(--ac3);flex:0 0 auto}.option.correct .letter{background:#22c55e;color:#052e16}.option.wrong .letter{background:#ef4444;color:white}
+.option-text{font-size:24px;line-height:1.65;font-weight:900;color:#fef3c7;text-shadow:0 1px 3px rgba(0,0,0,.35);letter-spacing:.2px}.option:hover .option-text{color:#fff}.option.correct .option-text{color:#dcfce7}.option.wrong .option-text{color:#fee2e2}
+.feedback{display:none;margin-top:14px;padding:14px 16px;border-radius:18px;font-weight:900;line-height:1.8;font-size:17px}.feedback.show{display:block}.feedback.ok{background:rgba(5,46,22,.82);border:1px solid #22c55e;color:#86efac}.feedback.bad{background:rgba(69,10,10,.82);border:1px solid #ef4444;color:#fecaca}
+.answer-area .helper-note{font-size:18px;color:#e0f2fe;font-weight:900;margin:0 0 14px;line-height:1.8}
+.match-game{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.match-column{background:rgba(15,23,42,.74);border:1px solid var(--border);border-radius:24px;padding:16px}.match-column h3{margin:0 0 12px;color:var(--ac3);font-size:22px;font-weight:900}
+.match-row{display:grid;grid-template-columns:1fr 54px 1fr;gap:12px;align-items:center;margin-bottom:14px;padding:12px;border-radius:22px;background:rgba(2,6,23,.34);border:1px solid rgba(148,163,184,.24)}.match-left{min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(6,182,212,.25),rgba(34,197,94,.18));border:2px solid rgba(125,211,252,.36);color:#f8fafc;font-size:25px;line-height:1.7;font-weight:900}.match-arrow{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:rgba(250,204,21,.18);border:2px solid rgba(250,204,21,.45);color:#fde68a;font-size:30px;font-weight:900}.match-drop{min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;border-radius:18px;border:3px dashed rgba(250,204,21,.58);background:rgba(30,41,59,.76);color:#fde68a;font-size:23px;line-height:1.7;font-weight:900;cursor:pointer;transition:.18s}.match-drop:hover,.match-drop.drag-over{transform:translateY(-2px);border-color:#facc15;background:rgba(113,63,18,.52)}.match-drop.filled{border-style:solid;border-color:rgba(34,197,94,.74);background:rgba(6,78,59,.72);color:#dcfce7}.match-drop.correct{border-color:#22c55e;background:rgba(5,46,22,.92);color:#dcfce7}.match-drop.wrong{border-color:#ef4444;background:rgba(69,10,10,.92);color:#fee2e2}
+.match-answer-card{display:flex;align-items:center;justify-content:center;min-height:74px;margin-bottom:12px;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(250,204,21,.20),rgba(6,182,212,.18));border:2px solid rgba(250,204,21,.46);color:#fff7ed;font-size:24px;line-height:1.6;font-weight:900;text-align:center;cursor:grab;user-select:none;box-shadow:0 16px 35px rgba(0,0,0,.22);transition:.18s}.match-answer-card:hover,.match-answer-card.selected{transform:translateY(-2px) scale(1.02);border-color:#facc15;background:linear-gradient(135deg,rgba(250,204,21,.32),rgba(6,182,212,.28))}
+.match-empty{display:grid;place-items:center;min-height:74px;border-radius:18px;border:2px dashed rgba(148,163,184,.30);color:#cbd5e1;font-size:18px;font-weight:900;text-align:center}.match-remove{margin-inline-start:10px;border:0;border-radius:999px;background:rgba(239,68,68,.18);color:#fecaca;font-weight:900;font-size:18px;cursor:pointer;padding:4px 10px}
+.order-instructions{margin-bottom:14px;padding:14px 16px;border-radius:18px;background:rgba(15,23,42,.70);border:1px solid var(--border);color:#e0f2fe;font-size:19px;line-height:1.8;font-weight:900}.order-area{display:grid;gap:13px}.order-item{display:grid;grid-template-columns:64px 1fr 128px;gap:14px;align-items:center;min-height:86px;padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(30,41,59,.92),rgba(15,23,42,.86));border:2px solid rgba(125,211,252,.30);box-shadow:0 14px 34px rgba(0,0,0,.22);transition:.18s}.order-item:hover,.order-item.drag-over{transform:translateY(-2px);border-color:var(--ac2);background:rgba(51,65,85,.95)}.order-item.dragging{opacity:.55;transform:scale(.97)}.order-area.correct .order-item{border-color:#22c55e;background:rgba(5,46,22,.90)}.order-area.wrong .order-item{border-color:#ef4444;background:rgba(69,10,10,.90)}.order-num{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#06121b;font-size:25px;font-weight:900}.order-text{color:#fef3c7;font-size:25px;line-height:1.7;font-weight:900}.order-actions{display:flex;gap:8px;justify-content:center}.order-handle{display:inline-flex;align-items:center;justify-content:center;margin-inline-end:8px;color:#93c5fd;font-size:26px}.mini-btn{width:56px;height:54px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#06121b;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 12px 25px rgba(0,0,0,.20)}.mini-btn:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.35)}
+.connection-board{position:relative;background:rgba(15,23,42,.70);border:1px solid var(--border);border-radius:26px;padding:18px;overflow:hidden}.connection-note{position:relative;z-index:2;font-size:19px;color:#e0f2fe;font-weight:900;line-height:1.8;margin-bottom:16px}.connection-row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}.connection-title{position:relative;z-index:2;color:var(--ac3);font-size:23px;font-weight:900;margin:10px 0 8px}.conn-card{min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:22px;font-size:23px;line-height:1.65;font-weight:900;user-select:none;transition:.18s;box-shadow:0 16px 35px rgba(0,0,0,.24)}.conn-question{background:linear-gradient(135deg,rgba(6,182,212,.28),rgba(34,197,94,.18));border:2px solid rgba(125,211,252,.45);color:#f8fafc;cursor:grab;position:relative}.conn-question:hover,.conn-question.selected{transform:translateY(-3px);border-color:#38bdf8;background:linear-gradient(135deg,rgba(6,182,212,.42),rgba(34,197,94,.26))}.conn-question.connected::after{content:"✓";position:absolute;top:8px;left:10px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#22c55e;color:#052e16;font-size:18px;font-weight:900}.conn-question.correct,.conn-answer.correct{border-color:#22c55e;background:rgba(5,46,22,.92);color:#dcfce7}.conn-question.wrong,.conn-answer.wrong{border-color:#ef4444;background:rgba(69,10,10,.92);color:#fee2e2}.conn-answer{background:linear-gradient(135deg,rgba(250,204,21,.22),rgba(6,182,212,.18));border:2px solid rgba(250,204,21,.50);color:#fff7ed;cursor:pointer;position:relative}.conn-answer:hover,.conn-answer.drag-over{transform:translateY(-3px) scale(1.02);border-color:#facc15;background:linear-gradient(135deg,rgba(250,204,21,.38),rgba(6,182,212,.24))}.conn-answer.linked{border-color:#22c55e;background:rgba(6,78,59,.78);color:#dcfce7}.conn-badge{position:absolute;top:8px;right:10px;min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.22);color:#fde68a;font-size:16px;font-weight:900}.conn-lines{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}.conn-lines path{fill:none;stroke:#facc15;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}.conn-lines path.correct{stroke:#22c55e}.conn-lines path.wrong{stroke:#ef4444}.conn-actions{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.q-item,.student-chip,.rank-row{background:rgba(30,41,59,.78);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:10px}.q-item:hover,.rank-row:hover{border-color:var(--ac2)}.q-title{font-weight:900;color:var(--ac2);margin-bottom:6px}.student-chip{display:inline-flex;gap:8px;align-items:center;margin:5px}.student-chip button{border:0;background:transparent;color:#fb7185;font-size:18px;cursor:pointer}.leaderboard{counter-reset:rank}.rank-row{display:grid;grid-template-columns:50px 1fr 90px 110px 120px;gap:10px;align-items:center}.rank-number{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#06121b;font-weight:900}.rank-name{font-weight:900}
+.final{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.score-big{font-size:76px;line-height:1;font-weight:900;color:var(--ac2);text-align:center;margin:12px 0}.certificate{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(240,253,244,.95));color:#123;border:10px double #22c55e;border-radius:28px;padding:26px;text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center}.certificate h2{color:#166534;font-size:34px}.certificate .name{font-size:29px;font-weight:900;color:#0f766e;margin:12px 0}.certificate p{font-size:16px;line-height:1.9;color:#334155}
+.upload{border:2px dashed var(--border);border-radius:18px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;background:rgba(15,23,42,.40)}.upload:hover{border-color:var(--ac1);color:white}.preview-img{max-height:110px;max-width:100%;border-radius:14px;border:1px solid var(--border);margin-top:8px}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-12px);opacity:0;background:#10b981;color:#04130e;padding:12px 22px;border-radius:14px;font-weight:900;z-index:99999;transition:.25s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sound-pulse{animation:soundPulse .32s ease-out}@keyframes soundPulse{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}.confetti{position:fixed;pointer-events:none;z-index:9999;font-size:26px;animation:confetti .9s ease-out forwards}@keyframes confetti{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(240deg)}}
+@media(max-width:900px){.tabs{display:grid;grid-template-columns:1fr 1fr}.grid,.grid3,.grid4,.splash,.final,.match-game{grid-template-columns:1fr}.quiz-meta{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr}.hero h2{font-size:31px}.option-text,.match-left,.match-drop,.match-answer-card,.order-text{font-size:21px}.order-item{grid-template-columns:52px 1fr;gap:10px}.order-actions{grid-column:1/-1}.match-row{grid-template-columns:1fr}.match-arrow{margin:auto;transform:rotate(90deg)}.rank-row{grid-template-columns:42px 1fr 70px}.rank-row span:nth-child(4),.rank-row span:nth-child(5){display:none}.connection-row{grid-template-columns:1fr}}
+@media print{body{background:white!important;color:#111}.topbar,.tabs,.btn,.icon-btn,.no-print{display:none!important}.card{box-shadow:none;border:0;background:white}.certificate{page-break-inside:avoid}}
+
+/* === Restored launch/player mode panel === */
+.launch-card h2{font-size:28px;color:var(--ac3);text-align:center;margin-bottom:10px}
+.launch-card .launch-hint{text-align:center;color:var(--muted);font-weight:800;line-height:1.8;margin-bottom:18px}
+.launch-card select,.launch-card input{font-size:18px;padding:14px 16px;border-radius:18px}
+.launch-card select:focus,.launch-card input:focus{border-color:var(--ac1);box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+.player-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);border-radius:999px;padding:9px 14px;color:#bbf7d0;font-weight:900}
+.player-change-btn{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#06121b}
+.team-score-box{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.team-mini{background:rgba(15,23,42,.70);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-weight:900;color:var(--text)}
+
+/* === Manarat upgrade pack 20260426 === */
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.stat-card{background:rgba(15,23,42,.70);border:1px solid var(--border);border-radius:20px;padding:16px;text-align:center}
+.stat-card strong{display:block;color:var(--ac3);font-size:28px;line-height:1.2}
+.stat-card span{display:block;color:var(--muted);font-size:13px;font-weight:900;margin-top:5px}
+.tool-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.search-box{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:14px}
+.search-box input{min-width:240px}
+.dev-report{white-space:pre-line;line-height:1.9;background:rgba(15,23,42,.70);border:1px solid var(--border);border-radius:18px;padding:14px;color:#e2e8f0;margin-top:12px}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search-box{grid-template-columns:1fr}}
+
+
+/* === Manarat advanced online-ready product layer v10 === */
+.mode-ribbon{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(2,6,23,.48);border:1px solid var(--border);border-radius:20px;padding:10px 12px;margin:0 0 14px;backdrop-filter:blur(12px)}
+.mode-ribbon .mode-left,.mode-ribbon .mode-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mode-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.76);border-radius:999px;padding:8px 12px;font-weight:900;color:var(--text);font-size:13px}
+.mode-chip.teacher{color:#fef3c7;border-color:rgba(250,204,21,.35);background:rgba(113,63,18,.28)}
+.mode-chip.student{color:#bbf7d0;border-color:rgba(34,197,94,.35);background:rgba(5,46,22,.28)}
+.mode-chip.online{color:#bae6fd;border-color:rgba(56,189,248,.35);background:rgba(8,47,73,.28)}
+.mode-chip.offline{color:#fecaca;border-color:rgba(248,113,113,.35);background:rgba(69,10,10,.25)}
+.teacher-only-hidden{display:none!important}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.analytics-card{background:rgba(15,23,42,.74);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.analytics-card strong{display:block;color:var(--ac3);font-size:28px;margin-bottom:6px}
+.analytics-card span{color:var(--muted);font-weight:900;font-size:13px}
+.report-table{width:100%;border-collapse:collapse;margin-top:12px;overflow:hidden;border-radius:16px}
+.report-table th,.report-table td{border:1px solid rgba(148,163,184,.26);padding:10px;text-align:right;vertical-align:top}
+.report-table th{background:rgba(15,23,42,.92);color:var(--ac3)}
+.report-table td{background:rgba(15,23,42,.50);color:#f8fafc}
+.bar-wrap{height:12px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden;margin-top:7px}
+.bar-fill{height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--ac1),var(--ac2));border-radius:999px}
+.advanced-section{border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.54);border-radius:22px;padding:16px;margin:14px 0}
+.advanced-section h3{margin-bottom:10px}
+.online-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--border);border-radius:18px;padding:14px;background:rgba(15,23,42,.60);margin-bottom:12px}
+.online-dot{width:12px;height:12px;border-radius:50%;display:inline-block;background:#ef4444;box-shadow:0 0 0 6px rgba(239,68,68,.12)}
+.online-dot.on{background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.12)}
+.inline-preview{border:1px solid var(--border);border-radius:18px;padding:14px;background:rgba(2,6,23,.32);margin-top:10px}
+.badge-soft{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:900;color:#e2e8f0;margin:2px}
+.wheel-box{height:190px;border-radius:50%;aspect-ratio:1/1;margin:12px auto;background:conic-gradient(var(--ac1),var(--ac2),var(--ac3),var(--ac1));display:grid;place-items:center;box-shadow:0 20px 45px rgba(0,0,0,.35);animation:wheelSpin .8s ease-out}
+.wheel-box b{background:rgba(2,6,23,.80);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:12px 16px;color:white;max-width:150px;text-align:center}
+@keyframes wheelSpin{from{transform:rotate(-340deg) scale(.96)}to{transform:rotate(0deg) scale(1)}}
+@media(max-width:900px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-ribbon{align-items:flex-start}.mode-ribbon .mode-left,.mode-ribbon .mode-right{width:100%}}
+@media print{.mode-ribbon,.teacher-only,.no-print{display:none!important}.report-table th,.report-table td{color:#111!important;background:white!important}.analytics-card{box-shadow:none;background:white!important;color:#111!important}}
+
+</style>
+</head>
+<body class="theme-nature bg-forest">
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORE_GAMES='manaratMultiGames_v8_full_control_review_20260426';
+const STORE_SETTINGS='manaratPlatformSettings_v8_full_control_review_20260426';
+const STORE_RESULTS='manaratResults_v8_full_control_review_20260426';
+const STORE_RUNTIME='manaratRuntime_v8_full_control_review_20260426';
+const TEACHER_CODE='1234';
+const EMBEDDED_SINGLE_GAME=window.__EMBEDDED_SINGLE_GAME__||null;
+const SINGLE_GAME_LOCKED_INFO=!!window.__SINGLE_GAME_LOCKED_INFO__;
+const PERSISTENT_STORAGE_KEYS=new Set([STORE_GAMES,STORE_SETTINGS,STORE_RESULTS]);
+const DEFAULT_QUESTIONS=[
+  {
+    "id": 1,
+    "type": "multiple_choice",
+    "emoji": "📖",
+    "text": "اختاري الإجابة الصحيحة: أرسل الله تعالى نبيَّه يونس عليه السلام إلى:",
+    "image": null,
+    "options": [
+      "أهل مكة",
+      "أهل نينوى",
+      "أهل مصر",
+      "أهل المدينة"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "emoji": "✅",
+    "text": "صح أم خطأ: دعا نبي الله يونس عليه السلام قومه إلى عبادة الله وحده وترك عبادة الأصنام.",
+    "image": null,
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 3,
+    "type": "multiple_choice",
+    "emoji": "✍️",
+    "text": "أكملي: ظلَّ نبي الله يونس عليه السلام يدعو قومه فترة طويلة، فلم يؤمن به ...............",
+    "image": null,
+    "options": [
+      "أحد",
+      "جميع الناس",
+      "ركاب السفينة",
+      "أهل البحر"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 4,
+    "type": "connecting",
+    "emoji": "🧵",
+    "text": "وصّلي كل عبارة بما يناسبها في قصة نبي الله يونس عليه السلام:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "أهل نينوى",
+        "right": "القوم الذين أُرسل إليهم يونس عليه السلام"
+      },
+      {
+        "left": "السفينة",
+        "right": "ركبها يونس عليه السلام في البحر"
+      },
+      {
+        "left": "الحوت",
+        "right": "ابتلع يونس عليه السلام بأمر الله"
+      },
+      {
+        "left": "اليقطين",
+        "right": "شجرة أنبتها الله تعالى عليه"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "type": "ordering",
+    "emoji": "🔢",
+    "text": "رتّبي أحداث القصة ترتيبًا صحيحًا:",
+    "image": null,
+    "items": [
+      "دعا يونس عليه السلام قومه إلى عبادة الله",
+      "خرج يونس عليه السلام من القرية",
+      "ركب السفينة في البحر",
+      "ابتلعه الحوت بأمر الله",
+      "نجّاه الله تعالى ورجع إلى قومه"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "multiple_choice",
+    "emoji": "⛵",
+    "text": "ماذا حدث للسفينة في وسط البحر؟",
+    "image": null,
+    "options": [
+      "وصلت بسلام",
+      "هاجت الأمواج وتعرّضت للغرق",
+      "توقفت على الشاطئ",
+      "عادت إلى القرية"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 7,
+    "type": "true_false",
+    "emoji": "✅",
+    "text": "صح أم خطأ: اتفق ركاب السفينة على إجراء قرعة لينجوا من الغرق.",
+    "image": null,
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 8,
+    "type": "matching",
+    "emoji": "🔗",
+    "text": "طابقي الحدث بما يناسبه:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "هاجت الأمواج",
+        "right": "تعرضت السفينة للغرق"
+      },
+      {
+        "left": "وقعت القرعة ثلاث مرات",
+        "right": "على يونس عليه السلام"
+      },
+      {
+        "left": "ألقى يونس عليه السلام نفسه",
+        "right": "في البحر"
+      },
+      {
+        "left": "التقمه الحوت",
+        "right": "بأمر الله تعالى"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "type": "connecting",
+    "emoji": "🧵",
+    "text": "وصّلي كل سبب بالنتيجة المناسبة:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "إصرار القوم على الكفر",
+        "right": "خرج يونس عليه السلام من القرية"
+      },
+      {
+        "left": "هيجان الأمواج",
+        "right": "أجرى الركاب القرعة"
+      },
+      {
+        "left": "وقوع القرعة على يونس عليه السلام",
+        "right": "ألقى نفسه في البحر"
+      },
+      {
+        "left": "تسبيح يونس عليه السلام",
+        "right": "استجاب الله دعاءه"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "type": "multiple_choice",
+    "emoji": "🐋",
+    "text": "عندما ألقى يونس عليه السلام بنفسه في البحر:",
+    "image": null,
+    "options": [
+      "عاد إلى السفينة",
+      "ابتلعه حوت ضخم",
+      "سبح حتى وصل إلى الشاطئ",
+      "وجد سفينة أخرى"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 11,
+    "type": "multiple_choice",
+    "emoji": "✨",
+    "text": "من مظاهر قدرة الله تعالى في قصة يونس عليه السلام:",
+    "image": null,
+    "options": [
+      "أن الحوت ابتلعه دون أن يؤذيه",
+      "أن السفينة لم تتحرك",
+      "أن البحر اختفى",
+      "أن القرية أصبحت سفينة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 12,
+    "type": "true_false",
+    "emoji": "✅",
+    "text": "صح أم خطأ: كان نبي الله يونس عليه السلام يسبّح الله ويستغفره في بطن الحوت.",
+    "image": null,
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 13,
+    "type": "multiple_choice",
+    "emoji": "🤲",
+    "text": "أكملي الدعاء: لا إله إلا أنت ............... إني كنت من الظالمين.",
+    "image": null,
+    "options": [
+      "سبحانك",
+      "أستغفرك",
+      "أحمدك",
+      "أشكرك"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 14,
+    "type": "connecting",
+    "emoji": "🧵",
+    "text": "وصّلي العبارة بمعناها المناسب:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "التسبيح",
+        "right": "تنزيه الله تعالى"
+      },
+      {
+        "left": "الاستغفار",
+        "right": "طلب المغفرة من الله"
+      },
+      {
+        "left": "الدعاء",
+        "right": "طلب العون من الله تعالى"
+      },
+      {
+        "left": "الصبر",
+        "right": "الثبات عند البلاء"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "type": "ordering",
+    "emoji": "🔢",
+    "text": "رتّبي ما حدث ليونس عليه السلام بعد خروجه من الحوت:",
+    "image": null,
+    "items": [
+      "ألقاه الحوت على الشاطئ",
+      "كان هزيلًا مريضًا",
+      "أنبت الله عليه شجرة من يقطين",
+      "قوي جسمه وشُفي",
+      "رجع إلى قومه"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "multiple_choice",
+    "emoji": "🏖️",
+    "text": "أمر الله تعالى الحوت أن يُلقي يونس عليه السلام على:",
+    "image": null,
+    "options": [
+      "جبل عالٍ",
+      "الشاطئ",
+      "سفينة أخرى",
+      "صخرة وسط البحر"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 17,
+    "type": "true_false",
+    "emoji": "✅",
+    "text": "صح أم خطأ: خرج يونس عليه السلام من بطن الحوت هزيلًا مريضًا.",
+    "image": null,
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 18,
+    "type": "matching",
+    "emoji": "🔗",
+    "text": "طابقي الكلمة بما يناسبها:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "الشاطئ",
+        "right": "أُلقي عليه يونس عليه السلام"
+      },
+      {
+        "left": "اليقطين",
+        "right": "شجرة أنبتها الله تعالى"
+      },
+      {
+        "left": "الثمار",
+        "right": "أكل منها يونس عليه السلام"
+      },
+      {
+        "left": "الأوراق",
+        "right": "استظل بها يونس عليه السلام"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "type": "connecting",
+    "emoji": "🧵",
+    "text": "وصّلي كل نعمة بما أفادته ليونس عليه السلام:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "شجرة اليقطين",
+        "right": "حفظ ورعاية من الله تعالى"
+      },
+      {
+        "left": "ثمار الشجرة",
+        "right": "تقوية جسمه"
+      },
+      {
+        "left": "أوراق الشجرة",
+        "right": "الاستظلال بها"
+      },
+      {
+        "left": "رجوعه إلى قومه",
+        "right": "وجدهم قد تابوا وآمنوا"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "type": "multiple_choice",
+    "emoji": "🌟",
+    "text": "كيف وجد يونس عليه السلام قومه عندما رجع إليهم؟",
+    "image": null,
+    "options": [
+      "وجدهم قد تابوا وآمنوا بالله",
+      "وجدهم قد تركوا القرية",
+      "وجدهم ما زالوا على كفرهم",
+      "وجدهم في السفينة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 21,
+    "type": "multiple_choice",
+    "emoji": "🌟",
+    "text": "من الدروس المستفادة من قصة يونس عليه السلام:",
+    "image": null,
+    "options": [
+      "الغضب دائمًا",
+      "الإيمان بالله سبب للنجاة",
+      "ترك الدعاء",
+      "عدم الصبر على البلاء"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 22,
+    "type": "true_false",
+    "emoji": "✅",
+    "text": "صح أم خطأ: نتعلّم من قصة يونس عليه السلام الصبر على البلاء.",
+    "image": null,
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 23,
+    "type": "multiple_choice",
+    "emoji": "✍️",
+    "text": "أكملي: من الدروس المستفادة من قصة يونس عليه السلام اللجوء إلى الله تعالى في كل ...............",
+    "image": null,
+    "options": [
+      "وقت",
+      "مكان بعيد فقط",
+      "يوم واحد فقط",
+      "وقت اللعب فقط"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 24,
+    "type": "connecting",
+    "emoji": "🧵",
+    "text": "وصّلي كل درس مستفاد بما يناسبه:",
+    "image": null,
+    "pairs": [
+      {
+        "left": "الإيمان بالله",
+        "right": "سبب للنجاة"
+      },
+      {
+        "left": "الصبر",
+        "right": "يكون عند البلاء"
+      },
+      {
+        "left": "الدعاء والاستغفار",
+        "right": "سبب للفرج"
+      },
+      {
+        "left": "اللجوء إلى الله",
+        "right": "يكون في كل وقت"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "type": "ordering",
+    "emoji": "🔢",
+    "text": "رتّبي خطوات الاستفادة من القصة في حياتك:",
+    "image": null,
+    "items": [
+      "أتذكر قدرة الله تعالى",
+      "أدعو الله في كل وقت",
+      "أصبر عند البلاء",
+      "أستغفر الله إذا أخطأت",
+      "أشكر الله على النجاة والنعمة"
+    ]
+  }
+];
+const DEFAULT_GAME_CONFIG={
+  title:'لعبة نبي الله يونس عليه السلام',
+  subtitle:'اختبار تفاعلي لطالبات الصف الثالث 1',
+  school:'مدرسة البيان الابتدائية الثانية للبنات',
+  teacher:'المعلمة رقية حسن',
+  grade:'الصف الثالث 1',
+  startButton:'ابدئي اللعبة',
+  correctMsg:'ممتازة! إجابة صحيحة',
+  wrongMsg:'إجابة غير صحيحة',
+  finalExcellent:'ممتازة! أداء رائع جدًا',
+  finalGood:'أداء جميل، واصلي التميز',
+  finalTry:'تدرّبي أكثر وستتقدمين',
+  questionTime:60,
+  enableTimer:true,
+  enableSound:true,
+  showCorrect:true,
+  mode:'individual',
+  theme:'nature',
+  bg:'forest',
+  customBgColor:'#07110d',
+  customBgImage:'',
+  logo:null,
+  icon:'🐋',
+  iconImage:'',
+  coverImage:'',
+  randomize:false,
+  questionCount:25,
+  quizLabel:'▶ بدء اللعبة',
+  questionsLabel:'✎ بنك الأسئلة',
+  studentsLabel:'👥 الطالبات',
+  settingsLabel:'⚙ تخصيص الواجهة',
+  leaderboardLabel:'🏆 لوحة الترتيب'
+};
+const DEFAULT_STUDENTS=['العنود','مريم','نورة','سارة','دانة','ليان','ريم','جود'];
+const EMBEDDED_PLATFORM_DATA=window.MANARAT_EMBEDDED_PLATFORM_DATA||null;
+let platform=EMBEDDED_PLATFORM_DATA?.platform||loadJSON(STORE_SETTINGS,{name:'منصة الألعاب التفاعلية .. منارة التعلم الرقمي',subtitle:'منصة ألعاب متعددة الدروس مع تحكم كامل للمعلمات.',theme:'nature',bg:'forest',customBgColor:'#07110d',customBgImage:'',logo:null,studentLock:false,aiEndpoint:'',aiModel:'',aiProviderNote:'OpenAI-compatible chat completions'});
+let games=EMBEDDED_PLATFORM_DATA?.games||(EMBEDDED_SINGLE_GAME?[prepareImportedGame(EMBEDDED_SINGLE_GAME)]:loadJSON(STORE_GAMES,null));
+let results=EMBEDDED_PLATFORM_DATA?.results||(EMBEDDED_SINGLE_GAME?[]:loadJSON(STORE_RESULTS,[]));
+if(!Array.isArray(games)||!games.length){games=[createDefaultGame()];saveAll();}
+if(EMBEDDED_PLATFORM_DATA){saveAll();}
+let view=SINGLE_GAME_LOCKED_INFO?'play':'home',selectedGameId=games[0]?.id||null,editingQuestionId=null,tempQuestionImage=null,play=null,timerInterval=null;
+
+function createDefaultGame(){
+  return {id:'g_'+Date.now(),...structuredClone(DEFAULT_GAME_CONFIG),students:structuredClone(DEFAULT_STUDENTS),leaderboard:[],questions:normalizeQuestionBank(DEFAULT_QUESTIONS)};
+}
+function prepareImportedGame(data){
+  const base={...structuredClone(DEFAULT_GAME_CONFIG),...(data||{})};
+  base.id=base.id||uid('g');
+  base.students=Array.isArray(data?.students)?data.students:structuredClone(DEFAULT_STUDENTS);
+  base.leaderboard=Array.isArray(data?.leaderboard)?data.leaderboard:[];
+  base.questions=normalizeQuestionBank(data?.questions?{questions:data.questions}:data||{});
+  if(!base.questions.length&&Array.isArray(data?.questions))base.questions=normalizeQuestionBank(data.questions);
+  base.questionCount=Math.min(Number(base.questionCount)||base.questions.length||0,base.questions.length||0);
+  return base;
+}
+function loadJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):structuredClone(fallback)}catch(e){return structuredClone(fallback)}}
+function saveJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){console.warn(e)}}
+function saveAll(){saveJSON(STORE_GAMES,games);saveJSON(STORE_SETTINGS,platform);saveJSON(STORE_RESULTS,results)}
+function currentGame(){return games.find(g=>String(g.id)===String(selectedGameId))||games[0]||null}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function escapeAttr(s){return escapeHTML(s).replace(/`/g,'&#096;')}
+function uid(prefix='id'){return prefix+'_'+Date.now()+'_'+Math.floor(Math.random()*999999)}
+function toast(msg,color='#10b981'){const t=document.getElementById('toast');t.textContent=msg;t.style.background=color;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function clearRuntimeCache(){
+  // يمسح كاش التشغيل المؤقت فقط، ولا يلمس بيانات الألعاب أو الطالبات أو النتائج المحفوظة.
+  try{
+    sessionStorage.clear();
+    localStorage.removeItem(STORE_RUNTIME);
+    Object.keys(localStorage).forEach(k=>{
+      const isRuntimeKey=/runtime|temp|temporary|session|draft/i.test(k);
+      const isPersistentKey=[STORE_GAMES,STORE_SETTINGS,STORE_RESULTS].includes(k) || String(k).startsWith('manaratAutoBackups_');
+      if(isRuntimeKey && !isPersistentKey)localStorage.removeItem(k);
+    });
+  }catch(e){}
+  try{
+    if('caches' in window)caches.keys().then(keys=>keys.forEach(k=>caches.delete(k)));
+  }catch(e){}
+}
+// تأكيد مسح الكاش المؤقت عند فتح المنصة وعند إغلاقها، مع الحفاظ على بيانات الألعاب والطالبات.
+clearRuntimeCache();
+window.addEventListener('load',clearRuntimeCache);
+window.addEventListener('beforeunload',clearRuntimeCache);
+window.addEventListener('pagehide',clearRuntimeCache);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clearRuntimeCache();});
+
+const AC=window.AudioContext||window.webkitAudioContext;let actx=null;
+function audio(){const g=currentGame();if(g&&g.enableSound===false)return null;try{if(!actx)actx=new AC();return actx}catch(e){return null}}
+function tone(freq=520,dur=.08,type='sine',gain=.08,delay=0){const c=audio();if(!c)return;const o=c.createOscillator(),gn=c.createGain();o.type=type;o.frequency.value=freq;o.connect(gn);gn.connect(c.destination);const t=c.currentTime+delay;gn.gain.setValueAtTime(gain,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.start(t);o.stop(t+dur)}
+function playCorrect(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',.13,i*.08))}
+function playWrong(){[280,220,180].forEach((f,i)=>tone(f,.18,'sawtooth',.08,i*.10))}
+function playClick(){tone(740,.05,'triangle',.06)}
+function playGrab(){tone(420,.05,'triangle',.045);tone(620,.06,'sine',.04,.035)}
+function playDrop(){tone(560,.055,'triangle',.05);tone(760,.07,'sine',.055,.045)}
+function playPlace(){tone(660,.055,'sine',.055);tone(880,.08,'triangle',.055,.055)}
+function playConnect(){tone(520,.055,'triangle',.055);tone(700,.055,'sine',.055,.045);tone(940,.09,'sine',.06,.095)}
+function playMove(){tone(500,.045,'triangle',.045);tone(650,.055,'triangle',.04,.04)}
+function playResetSoft(){tone(360,.07,'sine',.04);tone(300,.08,'triangle',.035,.05)}
+function playReady(){tone(784,.07,'sine',.055);tone(988,.10,'triangle',.055,.07)}
+
+function getQuestionType(raw){
+  const t=String(raw??'').trim().toLowerCase();
+  if(['multiple_choice','mcq','choice','اختيار من متعدد','اختيار'].includes(t))return 'multiple_choice';
+  if(['true_false','tf','truefalse','صح أو خطأ','صح وخطأ','صح خطأ'].includes(t)||t.includes('true')||t.includes('صح'))return 'true_false';
+  if(['matching','match','مطابقة','طابقي'].includes(t))return 'matching';
+  if(['ordering','order','sequence','sort','ترتيب','رتبي'].includes(t))return 'ordering';
+  if(['connecting','connect','connection','arrows','توصيل','توصيل بالأسهم'].includes(t)||t.includes('arrow')||t.includes('سهم'))return 'connecting';
+  if(['image','image_choice','سؤال بصورة'].includes(t))return 'multiple_choice';
+  return 'multiple_choice';
+}
+function pickField(obj, keys, fallback=''){
+  if(!obj||typeof obj!=='object')return fallback;
+  for(const k of keys){if(obj[k]!==undefined&&obj[k]!==null&&obj[k]!=='' )return obj[k];}
+  return fallback;
+}
+function normalizeOptions(q){
+  const raw=Array.isArray(q.options)?q.options:(Array.isArray(q.choices)?q.choices:(Array.isArray(q.answers)?q.answers:(Array.isArray(q['الاختيارات'])?q['الاختيارات']:(Array.isArray(q['خيارات'])?q['خيارات']:(Array.isArray(q['الإجابات'])?q['الإجابات']:[])))));
+  return raw.map(x=>{if(x&&typeof x==='object')return String(x.text??x.value??x.label??x.answer??x['نص']??x['اختيار']??x['إجابة']??'').trim();return String(x??'').trim();}).filter(Boolean).slice(0,4);
+}
+function letterToIndex(v){
+  const map={'أ':0,'ا':0,'A':0,'a':0,'ب':1,'B':1,'b':1,'ج':2,'C':2,'c':2,'د':3,'D':3,'d':3,'صح':0,'صحيح':0,'true':0,'True':0,'خطأ':1,'خطا':1,'false':1,'False':1};
+  const st=String(v??'').trim(); return map[st];
+}
+function findCorrectIndex(q,options){
+  const keys=['correct','correctIndex','correctAnswerIndex','answerIndex','correctOptionIndex','correctOption','الإجابة الصحيحة','الاجابة الصحيحة','الصحيح','الإجابة','الاجابة','answer','correctAnswer','rightAnswer'];
+  for(const k of keys){
+    if(q[k]===undefined||q[k]===null||q[k]==='')continue;
+    const val=q[k];
+    if(typeof val==='boolean')return val?0:1;
+    const li=letterToIndex(val); if(li!==undefined&&li>=0&&li<options.length)return li;
+    if(typeof val==='number'){let n=val;if(n>=0&&n<options.length)return n;if(n>=1&&n<=options.length)return n-1}
+    if(typeof val==='string'&&val.trim()!==''&&!isNaN(Number(val))){let n=Number(val);if(n>=0&&n<options.length)return n;if(n>=1&&n<=options.length)return n-1}
+    if(typeof val==='string'){const wanted=val.trim();const idx=options.findIndex(o=>String(o).trim()===wanted);if(idx>=0)return idx}
+  }
+  return 0;
+}
+function normalizePairs(q){
+  let raw=q?.pairs??q?.matchingPairs??q?.matches??q?.matching??q?.['الأزواج']??q?.['ازواج']??q?.['المطابقة']??q?.['التوصيل']??[];
+  let pairs=[];
+  if(Array.isArray(raw)){
+    pairs=raw.map(p=>{if(Array.isArray(p))return {left:String(p[0]??'').trim(),right:String(p[1]??'').trim()};return {left:String(p.left??p.prompt??p.a??p.term??p.question??p.statement??p['يسار']??p['العبارة']??p['السؤال']??p['نص']??'').trim(),right:String(p.right??p.match??p.b??p.definition??p.answer??p.response??p['يمين']??p['الإجابة']??p['الاجابة']??p['المناسب']??'').trim()};});
+  }else if(raw&&typeof raw==='object')pairs=Object.entries(raw).map(([left,right])=>({left:String(left).trim(),right:String(right).trim()}));
+  if(!pairs.length&&Array.isArray(q?.left)&&Array.isArray(q?.right))pairs=q.left.map((left,i)=>({left:String(left??'').trim(),right:String(q.right[i]??'').trim()}));
+  if(!pairs.length&&Array.isArray(q?.['يسار'])&&Array.isArray(q?.['يمين']))pairs=q['يسار'].map((left,i)=>({left:String(left??'').trim(),right:String(q['يمين'][i]??'').trim()}));
+  return pairs.filter(p=>p.left&&p.right).slice(0,10);
+}
+function normalizeOrderingItems(q){
+  const raw=q.items??q.order??q.correctOrder??q.sequence??q.steps??q.correct??q['العناصر']??q['الترتيب']??q['الخطوات']??[];
+  return Array.isArray(raw)?raw.map(x=>String(x??'').trim()).filter(Boolean).slice(0,10):[];
+}
+function normalizeOneQuestion(q,i=0){
+  if(!q||typeof q!=='object')return null;
+  const type=getQuestionType(q.type??q.questionType??q.kind??q['النوع']??q['نوع السؤال']);
+  const text=String(pickField(q,['text','question','questionText','prompt','title','السؤال','نص السؤال','العبارة','النص'],'')).trim();
+  if(!text)return null;
+  const base={id:q.id??uid('q'),type,emoji:q.emoji??q['رمز']??(type==='connecting'?'🧵':type==='matching'?'🔗':type==='ordering'?'🔢':type==='true_false'?'✅':'📖'),text,image:q.image??q.img??q['صورة']??null,explanation:String(q.explanation??q.feedback??q.note??q['شرح']??q['تفسير']??'').trim()};
+  if(type==='matching'||type==='connecting'){const pairs=normalizePairs(q);if(pairs.length<2)return null;return {...base,pairs};}
+  if(type==='ordering'){const items=normalizeOrderingItems(q);if(items.length<2)return null;return {...base,items};}
+  if(type==='true_false'){let options=normalizeOptions(q); if(options.length<2) options=['صح','خطأ']; options=options.slice(0,2); return {...base,options,correct:findCorrectIndex(q,options)};}
+  const options=normalizeOptions(q); if(options.length<2)return null; while(options.length<4)options.push(''); return {...base,options:options.slice(0,4),correct:findCorrectIndex(q,options)};
+}
+function normalizeQuestionBank(data){
+  let arr=[];
+  if(Array.isArray(data))arr=data;
+  else if(data&&Array.isArray(data.questions))arr=data.questions;
+  else if(data&&Array.isArray(data.items))arr=data.items;
+  else if(data&&Array.isArray(data['الأسئلة']))arr=data['الأسئلة'];
+  else if(data&&Array.isArray(data['اسئلة']))arr=data['اسئلة'];
+  else if(data&&Array.isArray(data.objectives))arr=data.objectives.flatMap(o=>Array.isArray(o.questions)?o.questions:(Array.isArray(o['الأسئلة'])?o['الأسئلة']:[]));
+  else if(data&&typeof data==='object'&&(data.type||data.question||data.text||data['السؤال']))arr=[data];
+  return arr.map((q,i)=>normalizeOneQuestion(q,i)).filter(Boolean);
+}
+function typeName(t){return ({multiple_choice:'اختيار من متعدد',true_false:'صح أو خطأ',matching:'مطابقة',ordering:'ترتيب',connecting:'توصيل بالأسهم'}[t]||'اختيار من متعدد')}
+function correctSummary(q){
+  if(q.type==='matching'||q.type==='connecting')return (q.pairs||[]).map(p=>`${p.left} ⇐ ${p.right}`).join(' | ');
+  if(q.type==='ordering')return (q.items||[]).join(' ← ');
+  return (q.options||[])[q.correct]||'';
+}
+
+function applyTheme(g=currentGame()){
+  const theme=(g?.theme||platform.theme||'nature');
+  const bg=(g?.bg||platform.bg||'forest');
+  const customColor=(g?.customBgColor||platform.customBgColor||'#07110d');
+  const customImage=(g?.customBgImage||platform.customBgImage||'');
+  document.body.className='';
+  document.body.classList.add('theme-'+theme);
+  document.body.style.removeProperty('--custom-bg-image');
+  document.body.style.removeProperty('--custom-bg-color');
+  if(['forest','sky','desert','night'].includes(bg)){
+    document.body.classList.add('bg-'+bg);
+    return;
+  }
+  if(bg==='solid'){
+    document.body.classList.add('custom-bg');
+    document.body.style.setProperty('--custom-bg-color',customColor);
+    document.body.style.setProperty('--custom-bg-image','none');
+    return;
+  }
+  if(bg==='image'&&customImage){
+    document.body.classList.add('custom-bg');
+    document.body.style.setProperty('--custom-bg-image',`url(${customImage})`);
+    document.body.style.setProperty('--custom-bg-color','#020617');
+    return;
+  }
+  // fallback واضح إذا تم اختيار صورة ولم تُرفع بعد
+  document.body.classList.add('bg-forest');
+}
+function render(){
+  const g=currentGame();
+
+  // عند فتح ملف لعبة مصدَّرة كنسخة مستقلة:
+  // اعرض واجهة اللعبة فقط، بدون تبويبات المنصة أو أدوات الإدارة أو لوحة المعلمة.
+  if(SINGLE_GAME_LOCKED_INFO){
+    view='play';
+    applyTheme(g);
+    const app=document.getElementById('app');
+    app.innerHTML=`<div class="topbar no-print standalone-game-topbar">
+      <div class="brand"><div class="logo">${g?.iconImage?`<img src="${g.iconImage}">`:(platform.logo?`<img src="${platform.logo}">`:'🎮')}</div><div><h1>${escapeHTML(g?.title||'لعبة تعليمية')}</h1><p>${escapeHTML(g?.subtitle||g?.school||'منارة التعلم الرقمي')}</p></div></div>
+      <div class="actions">
+        <button class="icon-btn secondary" onclick="toggleSound()" title="تشغيل/كتم الصوت">${g?.enableSound===false?'🔇':'🔊'}</button>
+        <button class="icon-btn secondary" onclick="toggleFullscreen()" title="شاشة كاملة">⛶</button>
+      </div>
+    </div>
+    <div id="mainPanel" class="standalone-game-only">${renderPlay()}</div>`;
+    if(view==='play'&&play?.active&&!play.done)afterPlayRender();
+    return;
+  }
+
+  const themeScope=(view==='home'||view==='settings')?null:g;
+  applyTheme(themeScope);
+  const app=document.getElementById('app');
+  app.innerHTML=`<div class="topbar no-print">
+    <div class="brand"><div class="logo">${platform.logo?`<img src="${platform.logo}">`:'🎮'}</div><div><h1>${escapeHTML(platform.name||'منصة الألعاب التفاعلية .. منارة التعلم الرقمي')}</h1><p>${g?`اللعبة الحالية: ${escapeHTML(g.title||'لعبة تعليمية')}`:escapeHTML(platform.subtitle||'منصة ألعاب تعليمية متعددة الدروس')}</p></div></div>
+    <div class="actions">
+      <button class="icon-btn secondary" onclick="toggleSound()" title="تشغيل/كتم الصوت">${g?.enableSound===false?'🔇':'🔊'}</button>
+      <button class="icon-btn secondary" onclick="toggleFullscreen()" title="شاشة كاملة">⛶</button>
+      <button class="btn ghost" onclick="clearRuntimeCache();toast('تم مسح الكاش المؤقت للجلسة')">🧹 مسح الكاش</button>
+    </div>
+  </div>
+  <div class="tabs no-print">
+    <button class="tab-btn ${view==='home'?'active':''}" onclick="go('home')">🏠 الألعاب</button>
+    <button class="tab-btn ${view==='play'?'active':''}" onclick="go('play')">${escapeHTML(g?.quizLabel||'▶ بدء اللعبة')}</button>
+    <button class="tab-btn ${view==='questions'?'active':''}" onclick="go('questions')">${escapeHTML(g?.questionsLabel||'✎ بنك الأسئلة')}</button>
+    <button class="tab-btn ${view==='students'?'active':''}" onclick="go('students')">${escapeHTML(g?.studentsLabel||'👥 الطالبات')}</button>
+    <button class="tab-btn ${view==='settings'?'active':''}" onclick="go('settings')">${escapeHTML(platform.settingsLabel||'⚙ تخصيص المنصة')}</button>
+    <button class="tab-btn ${view==='leaderboard'?'active':''}" onclick="go('leaderboard')">${escapeHTML(g?.leaderboardLabel||'🏆 لوحة الترتيب')}</button>
+  </div>
+  <div id="mainPanel">${renderView()}</div>`;
+  if(view==='play'&&play?.active&&!play.done)afterPlayRender();
+}
+function go(v){playClick();if(SINGLE_GAME_LOCKED_INFO)v='play';view=v;if(timerInterval){clearInterval(timerInterval);timerInterval=null}render()}
+function toggleSound(){const g=currentGame();if(!g)return;g.enableSound=!g.enableSound;saveAll();render();toast(g.enableSound?'تم تشغيل الصوت':'تم كتم الصوت')}
+function toggleFullscreen(){playClick();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+
+function renderView(){
+  if(SINGLE_GAME_LOCKED_INFO)return renderPlay();
+  if(view==='home')return renderHome();
+  if(view==='questions')return renderQuestions();
+  if(view==='students')return renderStudents();
+  if(view==='settings')return renderSettings();
+  if(view==='gameSettings')return renderGameSettings();
+  if(view==='leaderboard')return renderLeaderboard();
+  return renderPlay();
+}
+
+function platformStats(){
+  const totalGames=Array.isArray(games)?games.length:0;
+  const totalQuestions=(games||[]).reduce((sum,g)=>sum+(Array.isArray(g.questions)?g.questions.length:0),0);
+  const totalStudents=(games||[]).reduce((sum,g)=>sum+(Array.isArray(g.students)?g.students.length:0),0);
+  const totalResults=(games||[]).reduce((sum,g)=>sum+(Array.isArray(g.leaderboard)?g.leaderboard.length:0),0);
+  return {totalGames,totalQuestions,totalStudents,totalResults};
+}
+function renderStatsCards(){
+  const s=platformStats();
+  return `<div class="stats-grid">
+    <div class="stat-card"><strong>${s.totalGames}</strong><span>عدد الألعاب</span></div>
+    <div class="stat-card"><strong>${s.totalQuestions}</strong><span>إجمالي الأسئلة</span></div>
+    <div class="stat-card"><strong>${s.totalStudents}</strong><span>أسماء الطالبات المحفوظة</span></div>
+    <div class="stat-card"><strong>${s.totalResults}</strong><span>نتائج محفوظة</span></div>
+  </div>`;
+}
+function filterGames(){
+  const q=String(document.getElementById('gameSearch')?.value||'').trim().toLowerCase();
+  document.querySelectorAll('[data-game-search]').forEach(card=>{
+    const hay=String(card.getAttribute('data-game-search')||'').toLowerCase();
+    card.style.display=hay.includes(q)?'flex':'none';
+  });
+}
+function exportFullBackup(){
+  const backup={type:'manarat-platform-backup',version:'v9_developed_20260426',exportedAt:new Date().toISOString(),platform:structuredClone(platform),games:structuredClone(games),results:structuredClone(results)};
+  downloadJSON(backup,'نسخة_احتياطية_كاملة_منصة_الألعاب_منارة.json');
+  toast('تم تصدير نسخة احتياطية كاملة من المنصة');
+}
+function importFullBackupFile(input){
+  const file=input.files?.[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data||!Array.isArray(data.games))throw new Error('ملف غير مناسب');
+      if(!confirm('سيتم استبدال بيانات المنصة الحالية بالنسخة الاحتياطية. هل تريدين المتابعة؟'))return;
+      platform={...platform,...(data.platform||{})};
+      games=data.games.map(g=>prepareImportedGame(g));
+      results=Array.isArray(data.results)?data.results:[];
+      selectedGameId=games[0]?.id||null;
+      saveAll();view='home';render();toast('تمت استعادة النسخة الاحتياطية بنجاح');
+    }catch(e){toast('تعذر استيراد النسخة الاحتياطية: تأكدي من ملف JSON','#ef4444')}
+    input.value='';
+  };
+  reader.readAsText(file,'utf-8');
+}
+function csvEscape(v){
+  const s=String(v??'');
+  return /[",\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;
+}
+function downloadTextFile(textContent,filename,type='text/plain;charset=utf-8'){
+  const blob=new Blob([textContent],{type});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);
+}
+function exportAllResultsCSV(){
+  const header=['اسم اللعبة','اسم الطالبة/الفريق','النتيجة','إجمالي الأسئلة','النسبة','الوقت بالثواني','النمط','التاريخ'];
+  const lines=[header.map(csvEscape).join(',')];
+  (games||[]).forEach(g=>{
+    (g.leaderboard||[]).forEach(r=>{
+      lines.push([g.title,r.name,r.score,r.total,r.percent,r.time,r.mode||'',r.date||r.createdAt||''].map(csvEscape).join(','));
+    });
+  });
+  downloadTextFile('\ufeff'+lines.join('\n'),'نتائج_كل_ألعاب_منارة.csv','text/csv;charset=utf-8');
+  toast('تم تصدير نتائج كل الألعاب بصيغة CSV');
+}
+function exportCurrentGameResultsCSV(){
+  const g=currentGame(); if(!g)return;
+  const rows=(g.leaderboard||[]).slice().sort((a,b)=>b.score-a.score||a.time-b.time);
+  const header=['الترتيب','اسم الطالبة/الفريق','النتيجة','إجمالي الأسئلة','النسبة','الوقت بالثواني','النمط','التاريخ'];
+  const lines=[header.map(csvEscape).join(',')];
+  rows.forEach((r,i)=>lines.push([i+1,r.name,r.score,r.total,r.percent,r.time,r.mode||'',r.date||r.createdAt||''].map(csvEscape).join(',')));
+  downloadTextFile('\ufeff'+lines.join('\n'),sanitizeFileName(g.title)+'_نتائج.csv','text/csv;charset=utf-8');
+  toast('تم تصدير نتائج اللعبة الحالية');
+}
+function createPlatformHealthReport(){
+  const lines=[];
+  lines.push('تقرير فحص منصة الألعاب التفاعلية');
+  lines.push('تاريخ الفحص: '+new Date().toLocaleString('ar-QA'));
+  lines.push('----------------------------------------');
+  if(!Array.isArray(games)||!games.length)lines.push('⚠ لا توجد ألعاب محفوظة.');
+  (games||[]).forEach((g,idx)=>{
+    const qs=Array.isArray(g.questions)?g.questions:[];
+    const students=Array.isArray(g.students)?g.students:[];
+    const errors=[];
+    if(!String(g.title||'').trim())errors.push('اسم اللعبة فارغ');
+    if(!qs.length)errors.push('لا توجد أسئلة');
+    if(!students.length)errors.push('لا توجد أسماء طالبات');
+    qs.forEach((q,i)=>{
+      if(!q.text)errors.push(`السؤال ${i+1}: نص السؤال فارغ`);
+      if(['multiple_choice','true_false'].includes(q.type)){
+        if(!Array.isArray(q.options)||q.options.filter(Boolean).length<2)errors.push(`السؤال ${i+1}: الاختيارات غير كافية`);
+        if(Number(q.correct)<0||Number(q.correct)>=q.options.length)errors.push(`السؤال ${i+1}: رقم الإجابة الصحيحة غير صالح`);
+      }
+      if(['matching','connecting'].includes(q.type)&&(!Array.isArray(q.pairs)||q.pairs.length<2))errors.push(`السؤال ${i+1}: أزواج المطابقة/التوصيل غير كافية`);
+      if(q.type==='ordering'&&(!Array.isArray(q.items)||q.items.length<2))errors.push(`السؤال ${i+1}: عناصر الترتيب غير كافية`);
+    });
+    lines.push(`${idx+1}) ${g.title||'بدون اسم'} — الأسئلة: ${qs.length} — الطالبات: ${students.length} — النتائج: ${(g.leaderboard||[]).length}`);
+    lines.push(errors.length?'   ملاحظات: '+errors.join(' | '):'   ✅ جاهزة للتشغيل.');
+  });
+  return lines.join('\n');
+}
+function showPlatformHealthReport(){
+  const report=createPlatformHealthReport();
+  const box=document.getElementById('healthReportBox');
+  if(box){box.textContent=report;box.classList.remove('hidden');}
+  else alert(report);
+}
+function downloadPlatformHealthReport(){
+  downloadTextFile(createPlatformHealthReport(),'تقرير_فحص_منصة_الألعاب.txt','text/plain;charset=utf-8');
+  toast('تم تنزيل تقرير الفحص');
+}
+
+
+function renderHome(){
+  const management=SINGLE_GAME_LOCKED_INFO?'':`<div class="tool-strip">
+      <button class="btn ok" onclick="addGame()">+ إضافة لعبة جديدة</button>
+      <button class="btn secondary" onclick="document.getElementById('importGameFile').click()">استيراد لعبة JSON</button>
+      <button class="btn ok" onclick="exportEmbeddedPlatform()">💾 حفظ نسخة منصة مدمجة</button>
+      <button class="btn secondary" onclick="exportFullBackup()">📦 نسخة احتياطية كاملة JSON</button>
+      <button class="btn secondary" onclick="document.getElementById('importFullBackupFile').click()">♻ استعادة نسخة احتياطية</button>
+      <button class="btn ghost" onclick="exportAllResultsCSV()">📊 تصدير نتائج كل الألعاب CSV</button>
+      <button class="btn ghost" onclick="showPlatformHealthReport()">🩺 فحص المنصة</button>
+      <button class="btn ghost" onclick="downloadPlatformHealthReport()">⬇ تنزيل تقرير الفحص</button>
+      <input id="importGameFile" type="file" accept=".json" class="hidden" onchange="importGameFile(this)">
+      <input id="importFullBackupFile" type="file" accept=".json" class="hidden" onchange="importFullBackupFile(this)">
+    </div>`;
+  return `<div class="card"><h2>🎮 منصة الألعاب التفاعلية .. منارة التعلم الرقمي</h2><p class="muted">أضيفي ألعابًا لدروس مختلفة، ولكل لعبة بنك أسئلة وإعدادات وطالبات ونتائج مستقلة تمامًا عن باقي الألعاب. النسخة المطوّرة تضيف نسخًا احتياطيًا شاملًا، استعادة كاملة، تصدير نتائج CSV، فحصًا سريعًا للمنصة، وبحثًا مباشرًا بين الألعاب.</p>${renderStatsCards()}${management}<div id="healthReportBox" class="dev-report hidden"></div></div>
+    <div class="card no-print"><div class="search-box"><input id="gameSearch" type="search" placeholder="ابحثي عن لعبة بالاسم أو الصف أو المعلمة..." oninput="filterGames()"><button class="btn secondary" onclick="document.getElementById('gameSearch').value='';filterGames()">مسح البحث</button></div></div>
+    <div class="grid">${games.map(g=>`<div class="card game-card" data-game-search="${escapeAttr([g.title,g.subtitle,g.grade,g.teacher,g.school].join(' '))}" data-icon="${escapeAttr((g.iconImage?'':(g.icon||'🎮')))}">
+      <div>
+      <div class="game-cover">${g.coverImage?`<img src="${g.coverImage}" alt="صورة اللعبة">`:`<div class="game-cover-placeholder">${escapeHTML(g.icon||'🎮')}</div>`}</div>
+      <div class="game-title-row">${g.iconImage?`<img class="game-icon-img" src="${g.iconImage}" alt="أيقونة اللعبة">`:`<div class="game-icon-emoji">${escapeHTML(g.icon||'🎮')}</div>`}<div class="game-title">${escapeHTML(g.title)}</div></div><p class="muted">${escapeHTML(g.subtitle||g.description||'')}</p>
+      <div class="game-meta"><span class="pill">📚 ${escapeHTML(g.grade||'')}</span><span class="pill">❓ ${(g.questions||[]).length} سؤال</span><span class="pill">👥 ${(g.students||[]).length} طالبة</span><span class="pill">🏆 ${(g.leaderboard||[]).length} نتيجة</span><span class="pill">⏱ ${g.questionTime||60} ث</span></div></div>
+      <div class="row"><button class="btn ok" onclick="selectGame('${g.id}','play')">تشغيل</button><button class="btn secondary" onclick="selectGame('${g.id}','questions')">الأسئلة</button><button class="btn secondary" onclick="selectGame('${g.id}','gameSettings')">تخصيص اللعبة</button>${SINGLE_GAME_LOCKED_INFO?'':`<button class="btn ghost" onclick="copyGame('${g.id}')">نسخ</button><button class="btn ghost" onclick="exportGame('${g.id}')">تصدير JSON</button><button class="btn ghost" onclick="exportStandaloneGame('${g.id}')">تصدير HTML ببياناتها</button><button class="btn danger" onclick="deleteGame('${g.id}')">حذف</button>`}</div>
+    </div>`).join('')}</div>`;
+}
+function selectGame(id,next='play'){selectedGameId=id;view=next;render()}
+function addGame(){
+  const name=prompt('اكتبي اسم اللعبة الجديدة:','لعبة جديدة');
+  if(!name)return;
+  const g=createDefaultGame();g.id=uid('g');g.title=name;g.subtitle='لعبة تعليمية تفاعلية قابلة للتخصيص';g.questions=[];g.leaderboard=[];g.students=structuredClone(DEFAULT_STUDENTS);
+  games.push(g);selectedGameId=g.id;saveAll();view='gameSettings';render();toast('تمت إضافة اللعبة الجديدة — وهي مستقلة عن باقي الألعاب')
+}
+function copyGame(id){const old=games.find(g=>g.id===id);if(!old)return;const g=structuredClone(old);g.id=uid('g');g.title=old.title+' - نسخة';games.push(g);saveAll();render();toast('تم نسخ اللعبة')}
+function deleteGame(id){if(games.length<=1){toast('لا يمكن حذف آخر لعبة','var(--danger)');return}if(!confirm('هل تريدين حذف هذه اللعبة؟'))return;games=games.filter(g=>g.id!==id);if(selectedGameId===id)selectedGameId=games[0].id;saveAll();render();toast('تم حذف اللعبة','var(--danger)')}
+function exportGame(id){const g=games.find(x=>String(x.id)===String(id));if(!g)return;const isolated=structuredClone(g);downloadJSON(isolated,(g.title||'game')+'.json');toast('تم تصدير هذه اللعبة فقط ببياناتها وأسئلتها وطالباتها')}
+function sanitizeFileName(name){return String(name||'game').replace(/[\/:*?"<>|]+/g,'_').replace(/s+/g,'_').slice(0,80)}
+function exportStandaloneGame(id){
+  const g=games.find(x=>String(x.id)===String(id));if(!g)return;
+  // نسخة مستقلة ومعزولة: تحتوي هذه اللعبة فقط بكل إعداداتها وأسئلتها وطالباتها ونتائجها الخاصة، ولا تحمل أي لعبة أخرى من المنصة.
+  const single=structuredClone(g);
+  single.id='single_'+Date.now();
+  single.questions=structuredClone(g.questions||[]);
+  single.students=structuredClone(g.students||[]);
+  single.leaderboard=structuredClone(g.leaderboard||[]);
+  const openTag='<scr'+'ipt>';
+  const closeTag='</scr'+'ipt>\n';
+  const injection=openTag+'window.__EMBEDDED_SINGLE_GAME__='+JSON.stringify(single).replace(/<\//g,'<\\/')+';window.__SINGLE_GAME_LOCKED_INFO__=true;window.__GAME_ONLY_EXPORT__=true;'+closeTag;
+  let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  html=html.replace(/<script>\s*window\.MANARAT_EMBEDDED_PLATFORM_DATA=[\s\S]*?<\/script>\s*/,'');
+  html=html.replace(/<script>\s*window\.__EMBEDDED_SINGLE_GAME__=[\s\S]*?<\/script>\s*/,'');
+  html=html.replace(/<script>\s*const STORE_GAMES=/,injection+'<scr'+'ipt>\nconst STORE_GAMES=');
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=sanitizeFileName(g.title)+'_لعبة_مستقلة_ببياناتها.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);
+  toast('تم تصدير اللعبة فقط كملف مستقل: واجهة لعب بدون تبويبات المنصة أو أدوات التحرير')
+}
+
+
+function exportEmbeddedPlatform(){
+  try{saveAll();}catch(e){}
+  const snapshot={platform:structuredClone(platform),games:structuredClone(games),results:structuredClone(results)};
+  const source='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const injection='<script>window.MANARAT_EMBEDDED_PLATFORM_DATA='+JSON.stringify(snapshot).replace(/<\/script/gi,'<\\/script')+';<\/script>\n';
+  let html=source;
+  if(/<script>\s*window\.MANARAT_EMBEDDED_PLATFORM_DATA=/.test(html)){
+    html=html.replace(/<script>\s*window\.MANARAT_EMBEDDED_PLATFORM_DATA=[\s\S]*?<\/script>\s*/,'');
+  }
+  html=html.replace(/<script>\s*const STORE_GAMES=/,injection+'<scr'+'ipt>\nconst STORE_GAMES=');
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='منصة_الألعاب_التفاعلية_منارة_التعلم_الرقمي_نسخة_مدمجة.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('تم حفظ نسخة مدمجة تحتوي الألعاب والطالبات وبنوك الأسئلة');
+}
+
+function importGameFile(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const data=JSON.parse(e.target.result);const g=prepareImportedGame(data);if(games.some(x=>String(x.id)===String(g.id)))g.id=uid('g');g.questions=structuredClone(g.questions||[]);g.students=structuredClone(g.students||[]);g.leaderboard=structuredClone(g.leaderboard||[]);games.push(g);selectedGameId=g.id;saveAll();view='home';render();toast('تم استيراد اللعبة كلعبة مستقلة عن باقي الألعاب')}catch(err){toast('ملف اللعبة غير صحيح','var(--danger)')}};r.readAsText(f);input.value=''}
+function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+
+function renderQuestions(){
+  const g=currentGame(); if(!g)return '<div class="card">لا توجد لعبة محددة.</div>';
+  const qs=g.questions||[];
+  return `<div class="card">
+    <h2>✎ بنك الأسئلة - ${escapeHTML(g.title)}</h2>
+    <div class="row">
+      <button class="btn ok" onclick="newQuestion()">+ إضافة سؤال جديد</button>
+      <button class="btn secondary" onclick="document.getElementById('importQuestionsFile').click()">استيراد ملف JSON</button>
+      <button class="btn secondary" onclick="exportQuestions()">تصدير بنك الأسئلة JSON</button>
+      <button class="btn danger" onclick="deleteAllQuestions()">حذف كل الأسئلة</button>
+      <input id="importQuestionsFile" type="file" accept=".json" class="hidden" onchange="importQuestionsFile(this)">
+    </div>
+    <p class="muted" style="margin-top:10px">يدعم الاستيراد: مصفوفة مباشرة، أو {questions:[...]}, أو {items:[...]}, أو {objectives:[{questions:[...]}]}.</p>
+  </div>
+  <div class="card">
+    <h3>✨ توليد أسئلة بالذكاء الاصطناعي داخل المنصة</h3>
+    <p class="muted">اكتبي نص الدرس، ثم اربطي أي نموذج يدعم واجهة Chat Completions المتوافقة. يمكن التوليد مباشرة أو إنشاء برومبت يدويًا عند الحاجة.</p>
+    <div class="grid">
+      <div class="field"><label>نص الدرس أو الفقرة</label><textarea id="aiLessonText" placeholder="الصقي هنا نص الدرس..."></textarea></div>
+      <div>
+        <div class="field"><label>عدد الأسئلة</label><input id="aiCount" type="number" value="10"></div>
+        <div class="field"><label>الأنواع المطلوبة</label><input id="aiTypes" value="multiple_choice, true_false, matching, ordering, connecting"></div>
+        <div class="field"><label>طريقة الإضافة</label><select id="aiImportMode"><option value="append">إضافة إلى البنك الحالي</option><option value="replace">استبدال البنك الحالي</option></select></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="field"><label>رابط API للنموذج</label><input id="aiEndpoint" placeholder="مثال: https://api.openai.com/v1/chat/completions" value="${escapeAttr(platform.aiEndpoint||'')}"></div>
+      <div class="field"><label>اسم النموذج</label><input id="aiModel" placeholder="مثال: gpt-4.1-mini أو أي موديل متوافق" value="${escapeAttr(platform.aiModel||'')}"></div>
+    </div>
+    <div class="field"><label>مفتاح API — لا يُحفظ داخل الملف حفاظًا على الخصوصية</label><input id="aiApiKey" type="password" placeholder="الصقي مفتاح API هنا عند الاستخدام فقط" value="${escapeAttr(sessionStorage.getItem('platform_ai_api_key')||'')}"></div>
+    <div class="row"><button class="btn ok" onclick="generateQuestionsDirectAI()">توليد الأسئلة مباشرة داخل المنصة</button><button class="btn secondary" onclick="buildAIPrompt()">إنشاء برومبت يدوي</button><button class="btn ghost" onclick="copyAIPrompt()">نسخ البرومبت</button></div>
+    <p class="small" id="aiStatus">ملاحظة: التوليد المباشر يحتاج اتصال إنترنت ومفتاح API، وقد لا يعمل إذا كان مزود النموذج لا يسمح بالطلبات من المتصفح.</p>
+    <div class="field"><label>البرومبت الجاهز للنسخ</label><textarea id="aiPromptOutput" placeholder="سيظهر البرومبت هنا بعد الضغط على الزر..."></textarea></div>
+    <div class="field"><label>أو الصقي JSON الناتج من أي نموذج هنا ثم اضغطي استيراد</label><textarea id="aiJsonInput" placeholder='[{"type":"multiple_choice","text":"...","options":["..."],"correct":0}]'></textarea></div>
+    <button class="btn secondary" onclick="importAIQuestions()">استيراد JSON إلى البنك</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>قائمة الأسئلة (${qs.length})</h3>${qs.length?qs.map((q,i)=>`<div class="q-item"><div class="q-title">س${i+1} — ${q.emoji||''} ${typeName(q.type)}</div><p class="muted">${escapeHTML((q.text||'').slice(0,130))}${q.text?.length>130?'...':''}</p><div class="row" style="margin-top:8px"><button class="btn small secondary" onclick="editQuestion('${q.id}')">تعديل</button><button class="btn small ghost" onclick="duplicateQuestion('${q.id}')">نسخ</button><button class="btn small danger" onclick="deleteOneQuestion('${q.id}')">حذف</button></div></div>`).join(''):`<div class="center muted" style="padding:28px">البنك فارغ. أضيفي أسئلة أو استوردي ملف JSON.</div>`}</div>
+    <div class="card" id="questionEditor">${renderQuestionEditor(null)}</div>
+  </div>`;
+}
+function buildAIPrompt(){
+  const lesson=document.getElementById('aiLessonText')?.value.trim()||'';
+  const count=Number(document.getElementById('aiCount')?.value)||10;
+  const types=document.getElementById('aiTypes')?.value.trim()||'multiple_choice, true_false, matching, ordering, connecting';
+  const prompt='أريد توليد بنك أسئلة تعليمي باللغة العربية الفصحى بصيغة JSON فقط دون أي شرح خارج JSON.\nالنص التعليمي:\n'+lesson+'\n\nالمطلوب:\n- عدد الأسئلة: '+count+'.\n- استخدم هذه الأنواع بقدر مناسب: '+types+'.\n- الصيغ المدعومة:\n1) multiple_choice: {"type":"multiple_choice","emoji":"📖","text":"نص السؤال","options":["اختيار 1","اختيار 2","اختيار 3","اختيار 4"],"correct":0,"explanation":"شرح قصير"}\n2) true_false: {"type":"true_false","emoji":"✅","text":"صح أم خطأ: ...","options":["صح","خطأ"],"correct":0,"explanation":"شرح قصير"}\n3) matching: {"type":"matching","emoji":"🔗","text":"طابقي العبارة بما يناسبها:","pairs":[{"left":"عبارة","right":"إجابة"}],"explanation":"شرح قصير"}\n4) ordering: {"type":"ordering","emoji":"🔢","text":"رتّبي الأحداث ترتيبًا صحيحًا:","items":["الأول","الثاني","الثالث"],"explanation":"شرح قصير"}\n5) connecting: {"type":"connecting","emoji":"🧵","text":"وصّلي كل عبارة بما يناسبها:","pairs":[{"left":"عبارة","right":"إجابة"}],"explanation":"شرح قصير"}\n- اجعل الخطاب مناسبًا للطالبات: اختاري، طابقي، رتّبي، وصّلي.\n- أرجع الناتج كمصفوفة JSON فقط تبدأ بـ [ وتنتهي بـ ].';
+  const out=document.getElementById('aiPromptOutput'); if(out)out.value=prompt;
+  return prompt;
+}
+function setAIStatus(msg,isError=false){const el=document.getElementById('aiStatus');if(el){el.textContent=msg;el.style.color=isError?'#fecaca':'#cbd5e1'}}
+function copyAIPrompt(){const el=document.getElementById('aiPromptOutput');if(!el?.value)buildAIPrompt();navigator.clipboard?.writeText(document.getElementById('aiPromptOutput').value);toast('تم نسخ البرومبت')}
+function repairLooseJSON(s){
+  let t=String(s||'').trim();
+  t=t.replace(/^\uFEFF/,'');
+  t=t.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+  t=t.replace(/```(?:json)?/gi,'').replace(/```/g,'').trim();
+  t=t.replace(/،/g,',');
+  t=t.replace(/,\s*([}\]])/g,'$1');
+  return t;
+}
+function extractJSONFromAI(text){
+  const original=String(text||'').trim();
+  const attempts=[];
+  const add=x=>{if(x&&String(x).trim()&&!attempts.includes(String(x).trim()))attempts.push(String(x).trim())};
+  add(original); add(repairLooseJSON(original));
+  const fenced=original.match(/```(?:json)?\s*([\s\S]*?)```/i); if(fenced)add(fenced[1]);
+  const rs=repairLooseJSON(original);
+  let start=rs.indexOf('['), end=rs.lastIndexOf(']'); if(start>=0&&end>start)add(rs.slice(start,end+1));
+  let os=rs.indexOf('{'), oe=rs.lastIndexOf('}'); if(os>=0&&oe>os)add(rs.slice(os,oe+1));
+  for(const a of attempts){try{return JSON.parse(repairLooseJSON(a))}catch(e){}}
+  throw new Error('no json');
+}
+function applyImportedQuestions(qs){
+  const g=currentGame();
+  const mode=document.getElementById('aiImportMode')?.value||'append';
+  if(mode==='replace')g.questions=qs;else g.questions=[...(g.questions||[]),...qs];
+  g.questionCount=Math.min(Number(g.questionCount)||g.questions.length,g.questions.length);
+  saveAll();render();toast('تم إدخال '+qs.length+' سؤالًا في البنك — لحفظه مع الملف عند النقل اضغطي حفظ نسخة منصة مدمجة');
+}
+function looksLikePromptNotJSON(raw){
+  const t=String(raw||'').trim();
+  if(!t)return false;
+  if(t.startsWith('[')||t.startsWith('{')||t.includes('```json'))return false;
+  return /أريد توليد|النص التعليمي|المطلوب|عدد الأسئلة|الصيغ المدعومة|أرجع الناتج/.test(t);
+}
+function extractTopicFromPrompt(raw){
+  const t=String(raw||'');
+  const m=t.match(/النص\s*التعليمي\s*[:：]\s*([^\n\r]+)/i) || t.match(/عن\s+([^\n\r.،]+)/i);
+  return (m?m[1]:'موضوع الدرس').trim().replace(/[.،:]+$/,'') || 'موضوع الدرس';
+}
+function generateLocalBankFromPrompt(raw){
+  const topic=extractTopicFromPrompt(raw);
+  return [
+    {type:'multiple_choice',emoji:'📖',text:`اختاري الإجابة الصحيحة: ما موضوع هذا الدرس؟`,options:[topic,'درس في الحساب فقط','نشاط رياضي','قصة خيالية غير تعليمية'],correct:0,explanation:`موضوع الدرس هو ${topic}.`},
+    {type:'true_false',emoji:'✅',text:`صح أم خطأ: يساعدنا درس ${topic} على فهم معانٍ وقيم مهمة.`,options:['صح','خطأ'],correct:0,explanation:'الدروس التعليمية تساعدنا على الفهم واكتساب القيم.'},
+    {type:'multiple_choice',emoji:'🌟',text:`اختاري قيمة مناسبة نتعلمها من درس ${topic}.`,options:['التفكير والتأمل','الإهمال','ترك التعلم','الاستعجال دائمًا'],correct:0,explanation:'التفكير والتأمل من القيم المهمة في التعلم.'},
+    {type:'matching',emoji:'🔗',text:'طابقي العبارة بما يناسبها:',pairs:[{left:'موضوع الدرس',right:topic},{left:'الطالبة المجتهدة',right:'تقرأ وتفهم'},{left:'السؤال',right:'يحتاج إلى إجابة'},{left:'التعلم',right:'يزيد المعرفة'}],explanation:'المطابقة تربط بين العبارة والمعنى المناسب.'},
+    {type:'ordering',emoji:'🔢',text:'رتّبي خطوات التعلم ترتيبًا صحيحًا:',items:['أقرأ نص الدرس','أفهم الفكرة الرئيسة','أجيب عن الأسئلة','أراجع إجاباتي'],explanation:'نبدأ بالقراءة ثم الفهم ثم الإجابة ثم المراجعة.'},
+    {type:'connecting',emoji:'🧵',text:'وصّلي كل عبارة بما يناسبها:',pairs:[{left:'أقرأ',right:'النص بعناية'},{left:'أفكر',right:'قبل الإجابة'},{left:'أرتب',right:'الأحداث أو الأفكار'},{left:'أراجع',right:'الإجابة النهائية'}],explanation:'التوصيل يوضح العلاقة بين كل عمل وما يناسبه.'},
+    {type:'true_false',emoji:'✅',text:'صح أم خطأ: من الأفضل قراءة السؤال جيدًا قبل اختيار الإجابة.',options:['صح','خطأ'],correct:0,explanation:'قراءة السؤال جيدًا تساعد على اختيار الإجابة الصحيحة.'},
+    {type:'multiple_choice',emoji:'✍️',text:'أكملي: عند الإجابة عن السؤال أختار الإجابة ........',options:['الصحيحة','العشوائية','الأطول دائمًا','الأقصر دائمًا'],correct:0,explanation:'المطلوب اختيار الإجابة الصحيحة.'},
+    {type:'matching',emoji:'🔗',text:'طابقي المهارة بما يناسبها:',pairs:[{left:'الفهم',right:'معرفة المعنى'},{left:'الترتيب',right:'وضع الأشياء بتسلسل'},{left:'المطابقة',right:'ربط عنصر بما يناسبه'},{left:'التوصيل',right:'إظهار العلاقة بين عنصرين'}],explanation:'كل مهارة لها معنى يساعد في التعلم.'},
+    {type:'multiple_choice',emoji:'🏆',text:`ما أفضل تصرف بعد دراسة ${topic}؟`,options:['أراجع ما تعلمته','أنسى الدرس مباشرة','لا أجيب عن الأسئلة','أترك القراءة'],correct:0,explanation:'المراجعة تثبت التعلم وتزيد الفهم.'}
+  ];
+}
+function importAIQuestions(){
+  const raw=document.getElementById('aiJsonInput').value.trim();
+  try{
+    if(looksLikePromptNotJSON(raw)){
+      const qs=normalizeQuestionBank(generateLocalBankFromPrompt(raw));
+      applyImportedQuestions(qs);
+      toast('تم إنشاء بنك أسئلة تجريبي من البرومبت. للتوليد الذكي الكامل استخدمي زر التوليد المباشر أو الصقي JSON الناتج من النموذج.');
+      return;
+    }
+    const data=extractJSONFromAI(raw);
+    const qs=normalizeQuestionBank(data);
+    if(!qs.length)throw new Error('empty');
+    applyImportedQuestions(qs);
+  }catch(e){
+    console.warn(e);
+    toast('لم يتم قبول الناتج: الصقي JSON الناتج من النموذج فقط، وليس البرومبت نفسه. يجب أن يبدأ الناتج بـ [ أو {','var(--danger)');
+  }
+}
+async function generateQuestionsDirectAI(){
+  const endpoint=document.getElementById('aiEndpoint')?.value.trim()||'';
+  const model=document.getElementById('aiModel')?.value.trim()||'';
+  const apiKey=document.getElementById('aiApiKey')?.value.trim()||'';
+  if(!endpoint||!model||!apiKey){toast('أدخلي رابط API واسم النموذج والمفتاح أولًا','var(--danger)');return}
+  platform.aiEndpoint=endpoint; platform.aiModel=model; saveAll(); sessionStorage.setItem('platform_ai_api_key',apiKey);
+  const prompt=buildAIPrompt();
+  setAIStatus('جاري التوليد المباشر...');
+  try{
+    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},body:JSON.stringify({model,temperature:0.3,messages:[{role:'system',content:'أنت مولّد أسئلة تعليمية. أعد JSON فقط دون شرح.'},{role:'user',content:prompt}]})});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const content=data?.choices?.[0]?.message?.content ?? data?.output_text ?? data?.content ?? JSON.stringify(data);
+    const box=document.getElementById('aiJsonInput'); if(box)box.value=content;
+    const parsed=extractJSONFromAI(content);
+    const qs=normalizeQuestionBank(parsed);
+    if(!qs.length)throw new Error('empty questions');
+    applyImportedQuestions(qs);
+    setAIStatus('تم التوليد المباشر واستيراد الأسئلة بنجاح.');
+  }catch(e){
+    console.warn(e);
+    setAIStatus('تعذر التوليد المباشر. تحققي من الرابط أو المفتاح أو صلاحية CORS، ويمكنك استخدام البرومبت اليدوي بدلًا من ذلك.',true);
+    toast('لم ينجح الاتصال بالنموذج','var(--danger)');
+  }
+}
+function importQuestionsFile(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const data=JSON.parse(e.target.result);const qs=normalizeQuestionBank(data);if(!qs.length)throw new Error('empty');const g=currentGame();g.questions=qs;g.questionCount=Math.min(g.questionCount||qs.length,qs.length);saveAll();render();toast('تم استيراد بنك الأسئلة المتنوع بنجاح')}catch(err){toast('ملف الأسئلة غير صحيح أو لا يحتوي على أسئلة مدعومة','var(--danger)')}};r.readAsText(f);input.value=''}
+function exportQuestions(){const g=currentGame();downloadJSON({questions:g.questions||[]},(g.title||'questions')+'_questions.json')}
+function deleteAllQuestions(){if(!confirm('هل تريدين حذف كل الأسئلة؟'))return;const g=currentGame();g.questions=[];saveAll();render();toast('تم حذف كل الأسئلة','var(--danger)')}
+function deleteOneQuestion(id){if(!confirm('هل تريدين حذف هذا السؤال فقط؟'))return;const g=currentGame();g.questions=g.questions.filter(q=>String(q.id)!==String(id));saveAll();render();toast('تم حذف السؤال','var(--danger)')}
+function duplicateQuestion(id){const g=currentGame();const q=g.questions.find(x=>String(x.id)===String(id));if(q){const n=structuredClone(q);n.id=uid('q');g.questions.push(n);saveAll();render();toast('تم نسخ السؤال')}}
+function newQuestion(){editingQuestionId=null;tempQuestionImage=null;document.getElementById('questionEditor').innerHTML=renderQuestionEditor({id:uid('q'),type:'multiple_choice',emoji:'📖',text:'',options:['','','',''],correct:0,explanation:'',image:null})}
+function editQuestion(id){const g=currentGame();const q=structuredClone(g.questions.find(x=>String(x.id)===String(id)));editingQuestionId=id;tempQuestionImage=q.image||null;document.getElementById('questionEditor').innerHTML=renderQuestionEditor(q);document.getElementById('questionEditor').scrollIntoView({behavior:'smooth'})}
+function renderQuestionEditor(q){
+  if(!q)return `<h3>محرر السؤال</h3><p class="muted">اختاري سؤالًا للتعديل أو اضغطي "إضافة سؤال جديد".</p>`;
+  const pairsText=(q.pairs||[]).map(p=>`${p.left} | ${p.right}`).join('\n');
+  const itemsText=(q.items||[]).join('\n');
+  return `<h3>${editingQuestionId?'تعديل سؤال':'إضافة سؤال جديد'}</h3>
+  <div class="field"><label>نوع السؤال</label><select id="qType" onchange="refreshEditorType()">
+    ${['multiple_choice','true_false','matching','ordering','connecting'].map(t=>`<option value="${t}" ${q.type===t?'selected':''}>${typeName(t)}</option>`).join('')}
+  </select></div>
+  <div class="grid"><div class="field"><label>الرمز التعبيري</label><input id="qEmoji" value="${escapeAttr(q.emoji||'')}"></div><div class="field"><label>صورة السؤال اختياري</label><input type="file" accept="image/*" onchange="loadQuestionImage(this)"></div></div>
+  <div class="field"><label>نص السؤال</label><textarea id="qText">${escapeHTML(q.text||'')}</textarea></div>
+  <div id="typeFields">${renderTypeFields(q,pairsText,itemsText)}</div>
+  <div class="field"><label>شرح/تعليق بعد الإجابة اختياري</label><textarea id="qExplanation">${escapeHTML(q.explanation||'')}</textarea></div>
+  <div id="imgPreview">${q.image?`<img class="preview-img" src="${q.image}">`:''}</div>
+  <div class="row"><button class="btn ok" onclick="saveQuestionFromEditor()">حفظ السؤال</button><button class="btn ghost" onclick="document.getElementById('questionEditor').innerHTML=renderQuestionEditor(null)">إلغاء</button></div>`;
+}
+function renderTypeFields(q,pairsText='',itemsText=''){
+  const t=q.type||'multiple_choice';
+  if(t==='matching'||t==='connecting')return `<div class="field"><label>${t==='matching'?'أزواج المطابقة':'أزواج التوصيل'} — كل سطر: العبارة | الإجابة</label><textarea id="qPairs">${escapeHTML(pairsText)}</textarea></div>`;
+  if(t==='ordering')return `<div class="field"><label>عناصر الترتيب — كل عنصر في سطر، بالترتيب الصحيح</label><textarea id="qItems">${escapeHTML(itemsText)}</textarea></div>`;
+  const opts=q.options||['','','','']; const count=t==='true_false'?2:4;
+  return `<div class="grid">${Array.from({length:count},(_,i)=>`<div class="field"><label>الخيار ${i+1}</label><input id="qOpt${i}" value="${escapeAttr(opts[i]||(['صح','خطأ'][i]||''))}"></div>`).join('')}</div><div class="field"><label>رقم الإجابة الصحيحة</label><select id="qCorrect">${Array.from({length:count},(_,i)=>`<option value="${i}" ${Number(q.correct||0)===i?'selected':''}>${i+1} - ${escapeHTML(opts[i]||(['صح','خطأ'][i]||''))}</option>`).join('')}</select></div>`;
+}
+function refreshEditorType(){const type=document.getElementById('qType').value;document.getElementById('typeFields').innerHTML=renderTypeFields({type,options:type==='true_false'?['صح','خطأ']:['','','',''],correct:0},'', '')}
+function loadQuestionImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{tempQuestionImage=e.target.result;document.getElementById('imgPreview').innerHTML=`<img class="preview-img" src="${tempQuestionImage}">`};r.readAsDataURL(f)}
+function saveQuestionFromEditor(){
+  const g=currentGame();const type=document.getElementById('qType').value;
+  let q={id:editingQuestionId||uid('q'),type,emoji:document.getElementById('qEmoji').value.trim(),text:document.getElementById('qText').value.trim(),image:tempQuestionImage,explanation:document.getElementById('qExplanation').value.trim()};
+  if(!q.text){toast('نص السؤال مطلوب','var(--danger)');return}
+  if(type==='matching'||type==='connecting'){
+    q.pairs=document.getElementById('qPairs').value.split(/\n+/).map(line=>line.split('|')).map(a=>({left:(a[0]||'').trim(),right:(a[1]||'').trim()})).filter(p=>p.left&&p.right);
+    if(q.pairs.length<2){toast('أضيفي زوجين على الأقل','var(--danger)');return}
+  }else if(type==='ordering'){
+    q.items=document.getElementById('qItems').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(q.items.length<2){toast('أضيفي عنصرين على الأقل','var(--danger)');return}
+  }else{
+    const count=type==='true_false'?2:4;
+    q.options=Array.from({length:count},(_,i)=>document.getElementById('qOpt'+i).value.trim());
+    if(q.options.some(x=>!x)){toast('املئي كل الاختيارات','var(--danger)');return}
+    q.correct=Number(document.getElementById('qCorrect').value)||0;
+  }
+  const normalized=normalizeOneQuestion(q); if(!normalized){toast('بيانات السؤال غير مكتملة','var(--danger)');return}
+  const idx=g.questions.findIndex(x=>String(x.id)===String(editingQuestionId));
+  if(idx>=0)g.questions[idx]=normalized;else g.questions.push(normalized);
+  editingQuestionId=null;tempQuestionImage=null;saveAll();render();toast('تم حفظ السؤال')
+}
+
+function renderStudents(){
+ const g=currentGame();const opts=(g.students||[]).map(s=>`<option value="${escapeAttr(s)}">${escapeHTML(s)}</option>`).join('');
+ return `<div class="grid"><div class="card"><h2>👥 الطالبات</h2><div class="field"><label>قائمة منسدلة لاختيار طالبة للتجربة</label><select id="studentPreviewSelect"><option value="">اختاري طالبة من القائمة</option>${opts}</select></div><div class="row"><input id="studentName" placeholder="اسم الطالبة" onkeydown="if(event.key==='Enter')addStudent()"><button class="btn ok" onclick="addStudent()">+ إضافة</button><button class="btn danger" onclick="clearStudents()">حذف كل الأسماء</button></div><p class="muted" style="margin-top:10px">✅ أي اسم تتم إضافته هنا يُحفظ داخل بيانات هذه اللعبة نفسها، ويخرج معها عند تصدير اللعبة المستقلة أو حفظ نسخة منصة مدمجة.</p><div style="margin-top:14px">${(g.students||[]).map(s=>`<span class="student-chip">👧 ${escapeHTML(s)} <button onclick="removeStudent('${escapeAttr(s)}')">×</button></span>`).join('')||'<p class="muted">لا توجد أسماء بعد.</p>'}</div></div><div class="card"><h3>استيراد أسماء</h3><p class="muted">يمكنك الاستيراد من Text / CSV / Excel xlsx / Word docx / PDF نصي. كما يمكنك لصق الأسماء يدويًا؛ كل اسم في سطر.</p><textarea id="bulkNames" placeholder="اسم الطالبة الأولى\nاسم الطالبة الثانية"></textarea><div class="row"><button class="btn secondary" onclick="bulkAddStudents()">إضافة جماعية</button><button class="btn secondary" onclick="document.getElementById('studentNamesFile').click()">استيراد ملف أسماء</button><input id="studentNamesFile" type="file" class="hidden" accept=".txt,.csv,.xlsx,.xls,.docx,.doc,.pdf" onchange="importStudentNamesFile(this)"></div><p class="small">ملاحظة: PDF الممسوح ضوئيًا كصورة يحتاج OCR خارجي، أما PDF النصي فيُستخرج منه ما أمكن.</p></div></div>`;
+}
+function addStudent(){const g=currentGame();const n=document.getElementById('studentName').value.trim();if(!n)return;g.students=g.students||[];if(!g.students.includes(n))g.students.push(n);saveAll();render();toast('تمت إضافة الطالبة')}
+function removeStudent(name){const g=currentGame();g.students=(g.students||[]).filter(s=>s!==name);saveAll();render()}
+function clearStudents(){if(!confirm('حذف كل أسماء الطالبات من هذه اللعبة؟'))return;const g=currentGame();g.students=[];saveAll();render();toast('تم حذف الأسماء','var(--danger)')}
+function addStudentsFromText(text){const g=currentGame();g.students=g.students||[];const names=extractStudentNames(text);let added=0;names.forEach(n=>{if(!g.students.includes(n)){g.students.push(n);added++}});saveAll();render();toast('تمت إضافة '+added+' اسم — لحفظها مع الملف عند النقل اضغطي حفظ نسخة منصة مدمجة')}
+function bulkAddStudents(){addStudentsFromText(document.getElementById('bulkNames').value)}
+function extractStudentNames(text){const cleaned=String(text||'').replace(/\u0000/g,' ').replace(/\r/g,'\n').replace(/[|]+/g,'\n');return [...new Set(cleaned.split(/\n|،|,|;|\t/).map(x=>x.replace(/^\s*\d+[\-\.)\s]*/,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>1&&!/^الاسم|اسم الطالبة|student|name$/i.test(x)&&!/^[\d\s]+$/.test(x)).slice(0,500))]}
+async function importStudentNamesFile(input){const file=input.files[0];if(!file)return;try{const text=await readNamesFileAsText(file);if(!text.trim())throw new Error('empty');addStudentsFromText(text)}catch(e){toast('تعذر قراءة الملف. جرّبي TXT أو CSV أو ملف PDF نصي.','var(--danger)')}input.value=''}
+async function readNamesFileAsText(file){const name=file.name.toLowerCase();if(name.endsWith('.txt')||name.endsWith('.csv'))return await file.text();const buffer=await file.arrayBuffer();if(name.endsWith('.docx'))return await extractDocxText(buffer);if(name.endsWith('.xlsx'))return await extractXlsxText(buffer);if(name.endsWith('.pdf'))return extractPdfText(buffer);return await file.text().catch(()=>new TextDecoder('utf-8').decode(buffer))}
+async function unzipNeeded(buffer,patterns){const dv=new DataView(buffer);let eocd=-1;for(let i=dv.byteLength-22;i>=0&&i>dv.byteLength-66000;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw new Error('zip');const entries=dv.getUint16(eocd+10,true),cdOffset=dv.getUint32(eocd+16,true);let off=cdOffset,out={};for(let n=0;n<entries;n++){if(dv.getUint32(off,true)!==0x02014b50)break;const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),nlen=dv.getUint16(off+28,true),xlen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),localOff=dv.getUint32(off+42,true);const name=new TextDecoder('utf-8').decode(new Uint8Array(buffer,off+46,nlen));if(patterns.some(p=>p.test(name))){const lNameLen=dv.getUint16(localOff+26,true),lExtraLen=dv.getUint16(localOff+28,true),dataStart=localOff+30+lNameLen+lExtraLen;let bytes=new Uint8Array(buffer,dataStart,csize);if(method===8)bytes=await inflateRaw(bytes);else if(method!==0)throw new Error('zip method');out[name]=new TextDecoder('utf-8').decode(bytes)}off+=46+nlen+xlen+clen}return out}
+async function inflateRaw(bytes){if(!('DecompressionStream' in window))throw new Error('deflate unsupported');const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(stream).arrayBuffer())}
+function xmlText(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'")}
+async function extractDocxText(buffer){const files=await unzipNeeded(buffer,[/^word\/document\.xml$/]);const xml=files['word/document.xml']||'';return [...xml.matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g)].map(m=>xmlText(m[1])).join('\n')}
+async function extractXlsxText(buffer){const files=await unzipNeeded(buffer,[/^xl\/sharedStrings\.xml$/,/^xl\/worksheets\/sheet\d+\.xml$/]);let shared=[];const ss=files['xl/sharedStrings.xml']||'';if(ss)shared=[...ss.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(m=>xmlText(m[1]).trim()).filter(Boolean);let vals=[...shared];Object.entries(files).filter(([k])=>/^xl\/worksheets\//.test(k)).forEach(([k,xml])=>{[...xml.matchAll(/<c[^>]*t="s"[^>]*>[\s\S]*?<v>(\d+)<\/v>[\s\S]*?<\/c>/g)].forEach(m=>{if(shared[Number(m[1])])vals.push(shared[Number(m[1])])});[...xml.matchAll(/<c[^>]*t="inlineStr"[^>]*>[\s\S]*?<t[^>]*>([\s\S]*?)<\/t>[\s\S]*?<\/c>/g)].forEach(m=>vals.push(xmlText(m[1])))});return vals.join('\n')}
+function pdfLiteralDecode(s){return s.replace(/\\([nrtbf()\\])/g,(m,c)=>({n:'\n',r:'\r',t:'\t',b:'',f:'','(':'(',')':')','\\':'\\'}[c]||c)).replace(/\\(\d{1,3})/g,(m,o)=>String.fromCharCode(parseInt(o,8)))}
+function extractPdfText(buffer){const latin=new TextDecoder('latin1').decode(buffer);let out=[];[...latin.matchAll(/\(([^()]*)\)\s*Tj/g)].forEach(m=>out.push(pdfLiteralDecode(m[1])));[...latin.matchAll(/\[([\s\S]*?)\]\s*TJ/g)].forEach(m=>{[...m[1].matchAll(/\(([^()]*)\)/g)].forEach(x=>out.push(pdfLiteralDecode(x[1])))});const utf=new TextDecoder('utf-8',{fatal:false}).decode(buffer);out.push(...(utf.match(/[\u0600-\u06FF][\u0600-\u06FF\s]{2,}/g)||[]));return out.join('\n')}
+
+function renderSettings(){
+ return `<div class="card"><h2>⚙ تخصيص المنصة فقط</h2><p class="muted">هذه الصفحة خاصة بالمنصة الرئيسية فقط. تخصيص اسم كل لعبة، أسئلتها، زمنها، ثيمها وخلفيتها يكون من زر <strong>تخصيص اللعبة</strong> داخل بطاقة اللعبة.</p></div>
+ <div class="grid">
+  <div class="card"><h3>بيانات المنصة</h3>
+    ${field('اسم المنصة','platform_name',platform.name||'منصة الألعاب التفاعلية .. منارة التعلم الرقمي')}
+    ${field('وصف المنصة','platform_subtitle',platform.subtitle||'منصة ألعاب متعددة الدروس مع تحكم كامل للمعلمات.')}
+    <div class="field"><label>شعار المنصة</label><input type="file" accept="image/*" onchange="loadPlatformLogo(this)"></div>
+  </div>
+  <div class="card"><h3>ثيم وخلفية المنصة</h3>
+    <div class="field"><label>ثيم المنصة</label><select id="platform_theme" onchange="previewPlatformBg()">${['nature|أخضر طبيعي','ocean|أزرق مائي','sun|برتقالي دافئ','royal|بنفسجي ملكي','rose|وردي','slate|رصاصي'].map(x=>{const [v,l]=x.split('|');return `<option value="${v}" ${platform.theme===v?'selected':''}>${l}</option>`}).join('')}</select></div>
+    <div class="field"><label>خلفية المنصة</label><select id="platform_bg" onchange="previewPlatformBg()">${['forest|غابة / بيئة خضراء','sky|سماء وماء','desert|صحراء','night|ليل هادئ','solid|لون مخصص','image|صورة من الجهاز'].map(x=>{const [v,l]=x.split('|');return `<option value="${v}" ${platform.bg===v?'selected':''}>${l}</option>`}).join('')}</select></div>
+    <div class="field"><label>لون خلفية المنصة المخصص</label><input id="platform_customBgColor" type="color" value="${platform.customBgColor||'#07110d'}" oninput="previewPlatformBg()"></div>
+    <div class="field"><label>صورة خلفية للمنصة من الجهاز</label><input type="file" accept="image/*" onchange="loadPlatformBgImage(this)"></div>
+  </div>
+  <div class="card"><h3>نصوص تبويبات المنصة</h3>
+    ${field('تبويب تخصيص المنصة','platform_settingsLabel',platform.settingsLabel||'⚙ تخصيص المنصة')}
+    <p class="small">تبويبات اللعبة نفسها مثل بدء اللعبة، بنك الأسئلة، الطالبات، والترتيب تُعدل من تخصيص اللعبة، لأنها قد تختلف من لعبة لأخرى.</p>
+  </div>
+  <div class="card"><h3>ربط توليد الأسئلة بالذكاء الاصطناعي</h3>
+    <div class="field"><label>رابط API الافتراضي</label><input id="platform_aiEndpoint" placeholder="https://api.openai.com/v1/chat/completions" value="${escapeAttr(platform.aiEndpoint||'')}"></div>
+    <div class="field"><label>اسم النموذج الافتراضي</label><input id="platform_aiModel" placeholder="اسم النموذج" value="${escapeAttr(platform.aiModel||'')}"></div>
+    <p class="small">مفتاح API لا يُحفظ دائمًا. يتم إدخاله عند التوليد من بنك الأسئلة حفاظًا على الخصوصية.</p>
+  </div>
+ </div>
+ <div class="card row"><button class="btn ok" onclick="savePlatformSettings()">حفظ تخصيص المنصة</button><button class="btn secondary" onclick="exportEmbeddedPlatform()">💾 حفظ نسخة منصة مدمجة بالألعاب والطالبات والأسئلة</button><button class="btn ghost" onclick="resetPlatformSettings()">استعادة اسم وثيم المنصة الافتراضي</button></div>`;
+}
+function previewPlatformBg(){platform.theme=document.getElementById('platform_theme').value;platform.bg=document.getElementById('platform_bg').value;platform.customBgColor=document.getElementById('platform_customBgColor').value;saveAll();applyTheme(null)}
+function loadPlatformBgImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{platform.customBgImage=e.target.result;platform.bg='image';const el=document.getElementById('platform_bg');if(el)el.value='image';saveAll();applyTheme(null);toast('تم تحميل خلفية المنصة')};r.readAsDataURL(f)}
+function savePlatformSettings(){
+ platform.name=document.getElementById('platform_name').value.trim()||'منصة الألعاب التفاعلية .. منارة التعلم الرقمي';
+ platform.subtitle=document.getElementById('platform_subtitle').value.trim()||'';
+ platform.theme=document.getElementById('platform_theme').value;
+ platform.bg=document.getElementById('platform_bg').value;
+ platform.customBgColor=document.getElementById('platform_customBgColor').value;
+ platform.settingsLabel=document.getElementById('platform_settingsLabel').value.trim()||'⚙ تخصيص المنصة';
+ platform.aiEndpoint=document.getElementById('platform_aiEndpoint').value.trim();
+ platform.aiModel=document.getElementById('platform_aiModel').value.trim();
+ saveAll();render();toast('تم حفظ تخصيص المنصة')
+}
+function resetPlatformSettings(){if(!confirm('استعادة إعدادات المنصة الافتراضية فقط؟'))return;Object.assign(platform,{name:'منصة الألعاب التفاعلية .. منارة التعلم الرقمي',subtitle:'منصة ألعاب متعددة الدروس مع تحكم كامل للمعلمات.',theme:'nature',bg:'forest',customBgColor:'#07110d',customBgImage:'',settingsLabel:'⚙ تخصيص المنصة'});saveAll();render();toast('تمت استعادة إعدادات المنصة')}
+
+function renderGameSettings(){
+ const g=currentGame();const identityCard=SINGLE_GAME_LOCKED_INFO?`<div class="card"><h3>بيانات اللعبة</h3><p class="muted">هذه نسخة مستقلة مقفلة البيانات؛ لا يظهر فيها تعديل اسم اللعبة أو المدرسة أو المعلمة أو الصف.</p><div class="badge">${escapeHTML(g.title)}</div><div class="badge">${escapeHTML(g.school||'')}</div><div class="badge">${escapeHTML(g.teacher||'')}</div></div>`:`<div class="card"><h3>بيانات اللعبة</h3>${field('اسم اللعبة','set_title',g.title)}${field('وصف اللعبة','set_subtitle',g.subtitle)}${field('اسم المدرسة','set_school',g.school)}${field('اسم المعلمة / المعدة','set_teacher',g.teacher)}${field('الصف','set_grade',g.grade)}${field('نص زر البدء','set_startButton',g.startButton)}</div>`;
+ return `<div class="card"><h2>🎮 تخصيص اللعبة الحالية فقط</h2><p class="muted">هذه الصفحة خاصة باللعبة المحددة: اسم اللعبة، بياناتها، ثيمها، خلفيتها، زمنها، ونصوصها. تخصيص اسم المنصة وشعارها وخلفيتها يكون من تبويب تخصيص المنصة.</p></div>
+ <div class="grid">
+ ${identityCard}
+ <div class="card"><h3>إعدادات اللعب</h3>
+  ${field('زمن السؤال بالثواني','set_questionTime',g.questionTime,'number')}
+  ${switchField('تفعيل المؤقت','set_enableTimer',g.enableTimer)}${switchField('تفعيل الصوت','set_enableSound',g.enableSound)}${switchField('إظهار الإجابة الصحيحة عند الخطأ','set_showCorrect',g.showCorrect)}${switchField('ترتيب الأسئلة عشوائيًا','set_randomize',g.randomize)}
+  <div class="field"><label>عدد الأسئلة في الجولة</label><input id="set_questionCount" type="number" value="${g.questionCount||g.questions.length||0}"></div>
+ </div>
+ <div class="card"><h3>الثيم والخلفية</h3>
+  <div class="field"><label>الثيم</label><select id="set_theme" onchange="previewSettingsBg()">${['nature|أخضر طبيعي','ocean|أزرق مائي','sun|برتقالي دافئ','royal|بنفسجي ملكي','rose|وردي','slate|رصاصي'].map(x=>{const [v,l]=x.split('|');return `<option value="${v}" ${g.theme===v?'selected':''}>${l}</option>`}).join('')}</select></div>
+  <div class="field"><label>الخلفية</label><select id="set_bg" onchange="previewSettingsBg()">${['forest|غابة / بيئة خضراء','sky|سماء وماء','desert|صحراء','night|ليل هادئ','solid|لون مخصص','image|صورة من الجهاز'].map(x=>{const [v,l]=x.split('|');return `<option value="${v}" ${g.bg===v?'selected':''}>${l}</option>`}).join('')}</select></div>
+  <div class="field"><label>لون الخلفية المخصص</label><input id="set_customBgColor" type="color" value="${g.customBgColor||'#07110d'}" oninput="previewSettingsBg()"></div>
+  <div class="field"><label>صورة خلفية من الجهاز</label><input type="file" accept="image/*" onchange="loadBgImage(this)"></div>
+  <div class="field"><label>شعار اللعبة</label><input type="file" accept="image/*" onchange="loadLogo(this)"></div>
+  <div class="field"><label>أيقونة اللعبة في بطاقة المنصة</label><input type="file" accept="image/*" onchange="loadGameIconImage(this)"><div id="gameIconPreview">${g.iconImage?`<img class="preview-img" src="${g.iconImage}">`:''}</div><button type="button" class="btn ghost" onclick="removeGameIconImage()" style="margin-top:8px">إزالة الأيقونة</button></div>
+  <div class="field"><label>صورة معبرة تظهر في مربع اللعبة بواجهة المنصة</label><input type="file" accept="image/*" onchange="loadGameCoverImage(this)"><div id="gameCoverPreview">${g.coverImage?`<img class="preview-img" src="${g.coverImage}">`:''}</div><button type="button" class="btn ghost" onclick="removeGameCoverImage()" style="margin-top:8px">إزالة صورة البطاقة</button></div>
+ </div>
+ <div class="card"><h3>نصوص الواجهة</h3>
+  ${field('رسالة الإجابة الصحيحة','set_correctMsg',g.correctMsg)}${field('رسالة الإجابة الخاطئة','set_wrongMsg',g.wrongMsg)}${field('رسالة الامتياز','set_finalExcellent',g.finalExcellent)}${field('رسالة الأداء الجيد','set_finalGood',g.finalGood)}${field('رسالة المحاولة مرة أخرى','set_finalTry',g.finalTry)}
+  ${field('تبويب بدء اللعبة','set_quizLabel',g.quizLabel)}${field('تبويب بنك الأسئلة','set_questionsLabel',g.questionsLabel)}${field('تبويب الطالبات','set_studentsLabel',g.studentsLabel)}${field('تبويب التخصيص','set_settingsLabel',g.settingsLabel)}${field('تبويب الترتيب','set_leaderboardLabel',g.leaderboardLabel)}
+ </div></div><div class="card row"><button class="btn ok" onclick="saveSettings()">حفظ التخصيص</button>${SINGLE_GAME_LOCKED_INFO?'':`<button class="btn secondary" onclick="exportGame('${g.id}')">تصدير اللعبة JSON</button><button class="btn secondary" onclick="exportStandaloneGame('${g.id}')">تصدير لعبة مستقلة HTML مقفلة البيانات</button><button class="btn ghost" onclick="resetGameSettings()">استعادة بيانات يونس الافتراضية</button>`}</div>
+ `;
+}
+function field(label,id,val,type='text'){return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" value="${escapeAttr(val??'')}"></div>`}
+function switchField(label,id,val){return `<div class="switch-row"><label>${label}</label><input id="${id}" type="checkbox" ${val?'checked':''}></div>`}
+function loadPlatformLogo(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{platform.logo=e.target.result;saveAll();render();toast('تم تحميل شعار المنصة')};r.readAsDataURL(f)}
+function loadBgImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const g=currentGame();g.customBgImage=e.target.result;g.bg='image';document.getElementById('set_bg').value='image';saveAll();applyTheme(g);toast('تم تحميل الخلفية')};r.readAsDataURL(f)}
+function loadLogo(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const g=currentGame();g.logo=e.target.result;saveAll();render();toast('تم تحميل الشعار')};r.readAsDataURL(f)}
+function loadGameIconImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const g=currentGame();g.iconImage=e.target.result;saveAll();const prev=document.getElementById('gameIconPreview');if(prev)prev.innerHTML=`<img class="preview-img" src="${g.iconImage}">`;toast('تم تحميل أيقونة اللعبة')};r.readAsDataURL(f)}
+function loadGameCoverImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const g=currentGame();g.coverImage=e.target.result;saveAll();const prev=document.getElementById('gameCoverPreview');if(prev)prev.innerHTML=`<img class="preview-img" src="${g.coverImage}">`;toast('تم تحميل صورة بطاقة اللعبة')};r.readAsDataURL(f)}
+function removeGameIconImage(){const g=currentGame();g.iconImage='';saveAll();render();toast('تمت إزالة أيقونة اللعبة')}
+function removeGameCoverImage(){const g=currentGame();g.coverImage='';saveAll();render();toast('تمت إزالة صورة بطاقة اللعبة')}
+function previewSettingsBg(){const g=currentGame();g.theme=document.getElementById('set_theme').value;g.bg=document.getElementById('set_bg').value;g.customBgColor=document.getElementById('set_customBgColor').value;saveAll();applyTheme(g)}
+function saveSettings(){
+ const g=currentGame();
+ ['title','subtitle','school','teacher','grade','startButton','correctMsg','wrongMsg','finalExcellent','finalGood','finalTry','quizLabel','questionsLabel','studentsLabel','settingsLabel','leaderboardLabel'].forEach(k=>{const el=document.getElementById('set_'+k);if(el)g[k]=el.value});
+ g.questionTime=Number(document.getElementById('set_questionTime').value)||60;g.questionCount=Number(document.getElementById('set_questionCount').value)||g.questions.length;
+ ['enableTimer','enableSound','showCorrect','randomize'].forEach(k=>g[k]=document.getElementById('set_'+k).checked);
+ g.theme=document.getElementById('set_theme').value;g.bg=document.getElementById('set_bg').value;g.customBgColor=document.getElementById('set_customBgColor').value;
+ saveAll();render();toast('تم حفظ التخصيص')
+}
+function resetGameSettings(){if(!confirm('استعادة البيانات الافتراضية لهذه اللعبة؟'))return;const g=currentGame();Object.assign(g,structuredClone(DEFAULT_GAME_CONFIG));saveAll();render();toast('تمت الاستعادة')}
+
+function renderLeaderboard(){
+ const g=currentGame();const rows=(g.leaderboard||[]).slice().sort((a,b)=>b.score-a.score||a.time-b.time);
+ return `<div class="card"><h2>🏆 لوحة الترتيب</h2><div class="row"><button class="btn ghost" onclick="exportCurrentGameResultsCSV()">📊 تصدير نتائج هذه اللعبة CSV</button><button class="btn ghost" onclick="window.print()">🖨 طباعة</button><button class="btn danger" onclick="clearLeaderboard()">مسح لوحة الترتيب</button></div><p class="muted" style="margin-top:10px">يتم حفظ نتائج كل لعبة داخل بياناتها المستقلة، ويمكن تصديرها منفردة أو ضمن نتائج كل الألعاب من الصفحة الرئيسية.</p></div><div class="card leaderboard">${rows.length?rows.map((r,i)=>`<div class="rank-row"><span class="rank-number">${i+1}</span><span class="rank-name">${escapeHTML(r.name)}</span><span>${r.score}/${r.total}</span><span>${r.percent}%</span><span>${r.time} ث</span></div>`).join(''):'<p class="muted center">لا توجد نتائج بعد.</p>'}</div>`;
+}
+function clearLeaderboard(){if(!confirm('مسح نتائج هذه اللعبة؟'))return;const g=currentGame();g.leaderboard=[];saveAll();render();toast('تم مسح النتائج')}
+
+function renderPlay(){
+ const g=currentGame(); if(!g)return '<div class="card">لا توجد لعبة.</div>';
+ if(!g.questions?.length)return `<div class="card center"><h2>لا توجد أسئلة حاليًا</h2><p class="muted">أضيفي أسئلة أو استوردي ملف JSON من بنك الأسئلة.</p><button class="btn ok" onclick="go('questions')">الذهاب إلى بنك الأسئلة</button></div>`;
+ if(!play||!play.active)return renderSplash();
+ if(play.done)return renderFinal();
+ const q=play.pool[play.current];prepareInteractiveState(q);
+ const effectiveTime=Number(play.mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);
+ const pct=(play.current/play.pool.length)*100;const deg=Math.max(0,(play.timeLeft/effectiveTime)*360);
+ const participant=getCurrentParticipant();
+ const canChange=play.mode==='random'&&!play.answered;
+ const teamHtml=play.mode==='teams'?`<div class="team-score-box"><span class="team-mini">${escapeHTML(play.teams[0].name)}: ${play.teams[0].score}</span><span class="team-mini">${escapeHTML(play.teams[1].name)}: ${play.teams[1].score}</span></div>`:'';
+ return `<div class="quiz-meta no-print"><div class="meta-box"><strong>${play.current+1}/${play.pool.length}</strong><span>السؤال</span></div><div class="meta-box"><strong>${play.score}</strong><span>النقاط</span></div><div class="meta-box"><strong>${escapeHTML(participant)}</strong><span>${play.mode==='teams'?'الفريق الحالي':'الطالبة'}</span>${teamHtml}</div><div class="meta-box"><div class="timer-ring" id="timerRing" style="--timerDeg:${deg}deg"><b id="timerText">${g.enableTimer?play.timeLeft:'∞'}</b></div><span>الوقت</span></div></div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="player-badge">${play.mode==='random'?'🎲':play.mode==='teams'?'👥':play.mode==='speed'?'⚡':'👧'} ${escapeHTML(participant)}</span><span class="badge">${escapeHTML(modeName(play.mode))}</span>${canChange?`<button class="btn player-change-btn" onclick="changeRandomStudent()">🎲 تغيير الطالبة</button>`:''}</div><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="badge">${escapeHTML(g.school||'مدرسة')}</span><span class="badge">${escapeHTML(g.teacher||'المعلمة')}</span></div><div class="progress-wrap"><div class="progress" style="width:${pct}%"></div></div></div>
+ <div class="question-box"><span class="type-badge">${typeName(q.type)}</span><br>${q.emoji?`${q.emoji} `:''}${escapeHTML(q.text)}${q.image?`<img class="question-img" src="${q.image}" alt="صورة السؤال">`:''}</div>
+ <div class="answer-area">${renderAnswerArea(q)}</div><div id="feedback" class="feedback"></div>
+ <div class="row center no-print" id="actionRow" style="justify-content:center;margin-top:16px">${play.answered?`<button class="btn" onclick="nextQuestion()">${play.current<play.pool.length-1?'السؤال التالي ←':'عرض النتيجة 🏁'}</button>`:''}<button class="btn ghost" onclick="finishGame()">إنهاء الآن</button></div>`;
+}
+function renderSplash(){const g=currentGame();const opts=(g.students||[]).map(s=>`<option value="${escapeAttr(s)}">${escapeHTML(s)}</option>`).join('');const hint=SINGLE_GAME_LOCKED_INFO?'اختاري نمط اللعب، ثم ابدئي اللعبة مباشرة. هذه نسخة مستقلة للعب فقط.':'اختاري نمط اللعب، ثم ابدئي. يمكنكِ تعديل الأسئلة والطالبات والخلفية من التبويبات بالأعلى.';return `<div class="splash"><div class="hero" data-icon="${escapeAttr(g.icon||'🎮')}"><h2>${escapeHTML(g.title)}</h2><p>${escapeHTML(g.subtitle||'اختبار تفاعلي لطالبات الصف')}</p><div class="row"><span class="pill">🏫 ${escapeHTML(g.school||'')}</span><span class="pill">👩‍🏫 ${escapeHTML(g.teacher||'')}</span><span class="pill">📚 ${escapeHTML(g.grade||'')}</span><span class="pill">⏱ ${g.questionTime||60} ثانية</span></div></div><div class="card launch-card"><h2>جاهزة للانطلاق؟</h2><p class="launch-hint">${hint}</p><div class="field"><label>اسم الطالبة / الفريق</label><input id="playerName" placeholder="اكتبي الاسم هنا"></div><div class="field"><label>أو اختاري طالبة من القائمة</label><select id="playerNameSelect"><option value="">اختاري طالبة</option>${opts}</select></div><div class="grid"><div class="field"><label>اسم الفريق الأول</label><input id="teamOneName" value="الفريق الأول"></div><div class="field"><label>اسم الفريق الثاني</label><input id="teamTwoName" value="الفريق الثاني"></div></div><div class="field"><label>نمط اللعب</label><select id="playMode"><option value="individual">فردي</option><option value="teams">فريقان</option><option value="random">اختيار طالبة عشوائي</option><option value="speed">تحدي سريع</option></select></div><button class="btn ok" style="width:100%;font-size:18px;padding:16px" onclick="startGame()">${escapeHTML(g.startButton||'ابدئي اللعبة')}</button><p class="muted" style="margin-top:12px">في نمط اختيار طالبة عشوائي ستظهر طالبة لكل سؤال، ويمكنكِ تغيير الطالبة من داخل السؤال نفسه.</p></div></div>`}
+function startGame(){const g=currentGame();let pool=normalizeQuestionBank(g.questions||[]);if(g.randomize)pool=shuffleArray(pool);const n=Math.min(Number(g.questionCount)||pool.length,pool.length);pool=pool.slice(0,n);const selected=document.getElementById('playerNameSelect')?.value.trim()||'';const typed=document.getElementById('playerName')?.value.trim()||'';const mode=document.getElementById('playMode')?.value||'individual';const t1=document.getElementById('teamOneName')?.value.trim()||'الفريق الأول';const t2=document.getElementById('teamTwoName')?.value.trim()||'الفريق الثاني';const effectiveTime=Number(mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);let firstName=selected||typed||'مشاركة';if(mode==='random')firstName=pickRandomStudent()||firstName;if(mode==='teams')firstName=t1;play={active:true,done:false,pool,current:0,score:0,answered:false,mode,playerName:firstName,manualName:typed,selectedName:selected,startTs:Date.now(),timeLeft:effectiveTime,interaction:{},teams:[{name:t1,score:0},{name:t2,score:0}],activeTeam:0,randomStudent:mode==='random'?firstName:''};playReady();render()}
+function modeName(mode){return ({individual:'فردي',teams:'فريقان',random:'اختيار طالبة عشوائي',speed:'تحدي سريع'}[mode]||'فردي')}
+function pickRandomStudent(){const g=currentGame();const list=(g.students||[]).filter(Boolean);if(!list.length)return '';return list[Math.floor(Math.random()*list.length)]}
+function getCurrentParticipant(){if(!play)return 'مشاركة';if(play.mode==='teams')return play.teams?.[play.activeTeam]?.name||'الفريق';if(play.mode==='random')return play.randomStudent||play.playerName||'طالبة عشوائية';return play.playerName||'مشاركة'}
+function changeRandomStudent(){if(!play||play.mode!=='random'||play.answered)return;const next=pickRandomStudent();if(!next){toast('أضيفي أسماء الطالبات أولًا','var(--danger)');return}play.randomStudent=next;play.playerName=next;playReady();render();toast('تم اختيار: '+next)}
+function afterPlayRender(){const q=play.pool[play.current];if(q.type==='connecting')setTimeout(drawConnectionLines,0);startTimer()}
+function startTimer(){clearInterval(timerInterval);const g=currentGame();if(!g.enableTimer||play.answered)return;timerInterval=setInterval(()=>{if(!play||play.answered||play.done){clearInterval(timerInterval);return}play.timeLeft--;const total=Number(play.mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);const tt=document.getElementById('timerText'), ring=document.getElementById('timerRing');if(tt)tt.textContent=play.timeLeft;if(ring)ring.style.setProperty('--timerDeg',Math.max(0,(play.timeLeft/total)*360)+'deg');if(play.timeLeft<=0){clearInterval(timerInterval);timeUp()}},1000)}
+function timeUp(){finishAnswer(false,'انتهى الوقت. تدرّبي أكثر وستتقدمين.')}
+function prepareInteractiveState(q){
+ const i=play.interaction; if(i.qid!==q.id){play.interaction={qid:q.id,matchDrops:null,matchAnswers:null,selectedMatch:null,orderItems:null,connAnswers:null,connOptions:null,selectedConn:null}}
+ const st=play.interaction;
+ if(q.type==='matching'&&!st.matchAnswers){st.matchAnswers=shuffleArray((q.pairs||[]).map(p=>p.right));st.matchDrops=Array((q.pairs||[]).length).fill('')}
+ if(q.type==='ordering'&&!st.orderItems)st.orderItems=shuffleArray(q.items||[]);
+ if(q.type==='connecting'&&!st.connOptions){st.connOptions=shuffleArray((q.pairs||[]).map(p=>p.right));st.connAnswers=Array((q.pairs||[]).length).fill('')}
+}
+function renderAnswerArea(q){
+ if(q.type==='multiple_choice')return `<div class="options">${(q.options||[]).map((o,i)=>`<button class="option ${play.answered?'disabled':''}" id="opt${i}" onclick="selectMCQ(${i},event)"><span class="letter">${['أ','ب','ج','د'][i]||i+1}</span><span class="option-text">${escapeHTML(o)}</span></button>`).join('')}</div>`;
+ if(q.type==='true_false')return `<div class="options">${(q.options||['صح','خطأ']).map((o,i)=>`<button class="option ${play.answered?'disabled':''}" id="opt${i}" onclick="selectMCQ(${i},event)"><span class="letter">${i===0?'✓':'×'}</span><span class="option-text">${escapeHTML(o)}</span></button>`).join('')}</div>`;
+ if(q.type==='matching')return renderMatching(q);
+ if(q.type==='ordering')return renderOrdering(q);
+ if(q.type==='connecting')return renderConnecting(q);
+ return '';
+}
+function selectMCQ(idx,event){if(play.answered)return;const q=play.pool[play.current];const correct=idx===Number(q.correct);document.querySelectorAll('.option').forEach(el=>el.classList.add('disabled'));document.getElementById('opt'+idx)?.classList.add(correct?'correct':'wrong');if(!correct&&currentGame().showCorrect)document.getElementById('opt'+q.correct)?.classList.add('correct');if(correct&&event)burst(event.clientX,event.clientY);finishAnswer(correct,correct?currentGame().correctMsg:currentGame().wrongMsg)}
+function finishAnswer(correct,msg){if(play.answered)return;clearInterval(timerInterval);play.answered=true;if(correct){play.score++;if(play.mode==='teams'&&play.teams?.[play.activeTeam])play.teams[play.activeTeam].score++;if(play.mode==='speed')play.score++;playCorrect()}else playWrong();const fb=document.getElementById('feedback');if(fb){const q=play.pool[play.current];fb.className='feedback show '+(correct?'ok':'bad');fb.innerHTML=`${escapeHTML(msg||'')} ${(!correct&&currentGame().showCorrect)?`<br>الإجابة الصحيحة: <strong>${escapeHTML(correctSummary(q))}</strong>`:''}${q.explanation?`<br>${escapeHTML(q.explanation)}`:''}`;}const ar=document.getElementById('actionRow');if(ar)ar.innerHTML=`<button class="btn" onclick="nextQuestion()">${play.current<play.pool.length-1?'السؤال التالي ←':'عرض النتيجة 🏁'}</button><button class="btn ghost" onclick="finishGame()">إنهاء الآن</button>`}
+function nextQuestion(){playClick();play.current++;if(play.current>=play.pool.length)finishGame();else{play.answered=false;const g=currentGame();play.timeLeft=Number(play.mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);play.interaction={};if(play.mode==='teams')play.activeTeam=(play.activeTeam+1)%2;if(play.mode==='random'){const n=pickRandomStudent();if(n){play.randomStudent=n;play.playerName=n}}render()}}
+function finishGame(){clearInterval(timerInterval);play.done=true;const g=currentGame();const total=play.pool.length;const maxScore=play.mode==='speed'?total*2:total;const percent=Math.round((play.score/Math.max(1,maxScore))*100);const time=Math.round((Date.now()-play.startTs)/1000);let displayName=getCurrentParticipant();if(play.mode==='teams'){displayName=`${play.teams[0].name} ${play.teams[0].score} - ${play.teams[1].score} ${play.teams[1].name}`}const row={name:displayName,score:play.score,total:maxScore,percent,time,date:new Date().toLocaleString('ar-QA')};g.leaderboard=g.leaderboard||[];g.leaderboard.push(row);results.push({...row,game:g.title});saveAll();render()}
+
+function renderMatching(q){const st=play.interaction;const used=new Set(st.matchDrops.filter(Boolean));return `<div class="match-game"><div class="match-column"><h3>العبارات</h3>${q.pairs.map((p,i)=>`<div class="match-row"><div class="match-left">${escapeHTML(p.left)}</div><div class="match-arrow">⇐</div><div id="drop${i}" class="match-drop ${st.matchDrops[i]?'filled':''}" onclick="placeSelectedMatch(${i})" ondragover="allowDrop(event)" ondragleave="this.classList.remove('drag-over')" ondrop="dropMatch(event,${i})">${st.matchDrops[i]?`${escapeHTML(st.matchDrops[i])}<button class="match-remove" onclick="event.stopPropagation();removeMatch(${i})">×</button>`:'اسحبي الإجابة هنا'}</div></div>`).join('')}</div><div class="match-column"><h3>الإجابات المتحركة</h3>${st.matchAnswers.filter(a=>!used.has(a)).map(a=>`<div class="match-answer-card ${st.selectedMatch===a?'selected':''}" draggable="${!play.answered}" onclick="selectMatch('${escapeAttr(a)}')" ondragstart="dragMatch(event,'${escapeAttr(a)}')">${escapeHTML(a)}</div>`).join('')||'<div class="match-empty">تم استخدام كل الإجابات</div>'}</div></div><div class="row center no-print" style="justify-content:center;margin-top:14px"><button class="btn secondary" onclick="clearMatching()">مسح المطابقة</button><button class="btn ok" onclick="submitMatching()">تثبيت المطابقة</button></div>`}
+function selectMatch(val){if(play.answered)return;playPlace();play.interaction.selectedMatch=val;render()}
+function dragMatch(e,val){if(play.answered)return;playGrab();e.dataTransfer.setData('text/plain',val)}
+function allowDrop(e){if(play.answered)return;e.preventDefault();e.currentTarget.classList.add('drag-over')}
+function dropMatch(e,i){if(play.answered)return;e.preventDefault();playDrop();const val=e.dataTransfer.getData('text/plain');setMatchDrop(i,val)}
+function placeSelectedMatch(i){if(play.answered)return;if(!play.interaction.selectedMatch){toast('اختاري إجابة أولًا','var(--danger)');return}setMatchDrop(i,play.interaction.selectedMatch)}
+function setMatchDrop(i,val){const st=play.interaction;st.matchDrops=st.matchDrops.map(x=>x===val?'':x);st.matchDrops[i]=val;st.selectedMatch=null;playPlace();render()}
+function removeMatch(i){play.interaction.matchDrops[i]='';playResetSoft();render()}
+function clearMatching(){play.interaction.matchDrops=Array(play.pool[play.current].pairs.length).fill('');play.interaction.selectedMatch=null;playResetSoft();render()}
+function submitMatching(){if(play.answered)return;playReady();const q=play.pool[play.current], st=play.interaction;const ok=q.pairs.every((p,i)=>st.matchDrops[i]===p.right);document.querySelectorAll('.match-drop').forEach((el,i)=>el.classList.add(st.matchDrops[i]===q.pairs[i].right?'correct':'wrong'));finishAnswer(ok,ok?'طابقتِ الإجابات بطريقة صحيحة.':'تحتاج المطابقة إلى مراجعة.')}
+
+function renderOrdering(q){const st=play.interaction;return `<div class="order-instructions">رتّبي العناصر بالسحب أو باستخدام أزرار الأعلى والأسفل.</div><div id="orderArea" class="order-area">${st.orderItems.map((it,i)=>`<div class="order-item" draggable="${!play.answered}" ondragstart="dragOrder(event,${i})" ondragover="dragOverOrder(event)" ondragleave="this.classList.remove('drag-over')" ondrop="dropOrder(event,${i})"><div class="order-num">${i+1}</div><div class="order-text"><span class="order-handle">☰</span>${escapeHTML(it)}</div><div class="order-actions"><button class="mini-btn" onclick="moveOrder(${i},-1)" ${i===0?'disabled':''}>⬆</button><button class="mini-btn" onclick="moveOrder(${i},1)" ${i===st.orderItems.length-1?'disabled':''}>⬇</button></div></div>`).join('')}</div><div class="row center no-print" style="justify-content:center;margin-top:14px"><button class="btn ok" onclick="submitOrdering()">تثبيت الترتيب</button></div>`}
+function dragOrder(e,i){if(play.answered)return;playGrab();e.dataTransfer.setData('text/plain',String(i));e.currentTarget.classList.add('dragging')}
+function dragOverOrder(e){if(play.answered)return;e.preventDefault();e.currentTarget.classList.add('drag-over')}
+function dropOrder(e,target){if(play.answered)return;e.preventDefault();playDrop();const from=Number(e.dataTransfer.getData('text/plain'));if(Number.isNaN(from))return;const arr=play.interaction.orderItems;const [item]=arr.splice(from,1);arr.splice(target,0,item);render()}
+function moveOrder(i,dir){if(play.answered)return;const arr=play.interaction.orderItems;const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];playMove();render()}
+function submitOrdering(){if(play.answered)return;playReady();const q=play.pool[play.current], arr=play.interaction.orderItems;const ok=q.items.every((x,i)=>x===arr[i]);document.getElementById('orderArea')?.classList.add(ok?'correct':'wrong');finishAnswer(ok,ok?'رتّبتِ العناصر ترتيبًا صحيحًا.':'الترتيب غير صحيح.')}
+
+function renderConnecting(q){const st=play.interaction;return `<div class="connection-board" id="connectionBoard"><svg class="conn-lines" id="connLines" aria-hidden="true"></svg><p class="connection-note">اسحبي من بطاقة السؤال إلى الإجابة المناسبة، أو اضغطي على السؤال ثم الإجابة.</p><div class="connection-title">🟦 صف الأسئلة</div><div class="connection-row">${q.pairs.map((p,i)=>`<div class="conn-card conn-question ${st.connAnswers[i]?'connected':''} ${st.selectedConn===i?'selected':''}" id="connQ${i}" draggable="${!play.answered}" onclick="selectConnQuestion(${i})" ondragstart="startConnDrag(event,${i})"><span class="conn-badge">${i+1}</span>${escapeHTML(p.left)}</div>`).join('')}</div><div class="connection-title">🟨 صف الإجابات</div><div class="connection-row">${st.connOptions.map((ans,i)=>{const source=st.connAnswers.findIndex(v=>v===ans);return `<div class="conn-card conn-answer ${source>=0?'linked':''}" id="connA${i}" data-value="${escapeAttr(ans)}" onclick="connectSelectedToAnswer('${escapeAttr(ans)}')" ondragover="allowConnDrop(event)" ondragleave="this.classList.remove('drag-over')" ondrop="dropConnAnswer(event,'${escapeAttr(ans)}')">${source>=0?`<span class="conn-badge">${source+1}</span>`:''}${escapeHTML(ans)}</div>`}).join('')}</div><div class="conn-actions no-print"><button class="btn secondary" onclick="clearConnections()">مسح التوصيلات</button><button class="btn ok" onclick="submitConnecting()">تثبيت التوصيل</button></div></div>`}
+function selectConnQuestion(i){if(play.answered)return;playReady();play.interaction.selectedConn=i;render()}
+function startConnDrag(e,i){if(play.answered)return;playGrab();e.dataTransfer.setData('text/plain',String(i))}
+function allowConnDrop(e){if(play.answered)return;e.preventDefault();e.currentTarget.classList.add('drag-over')}
+function dropConnAnswer(e,value){if(play.answered)return;e.preventDefault();const idx=Number(e.dataTransfer.getData('text/plain'));if(Number.isNaN(idx))return;makeConnection(idx,value)}
+function connectSelectedToAnswer(value){if(play.answered)return;if(play.interaction.selectedConn===null||play.interaction.selectedConn===undefined){toast('اختاري بطاقة سؤال أولًا','var(--danger)');return}makeConnection(play.interaction.selectedConn,value)}
+function makeConnection(i,value){const st=play.interaction;st.connAnswers=st.connAnswers.map(v=>v===value?'':v);st.connAnswers[i]=value;st.selectedConn=null;playConnect();render()}
+function clearConnections(){play.interaction.connAnswers=Array(play.pool[play.current].pairs.length).fill('');play.interaction.selectedConn=null;playResetSoft();render()}
+function drawConnectionLines(){const board=document.getElementById('connectionBoard'),svg=document.getElementById('connLines'),q=play?.pool?.[play.current];if(!board||!svg||!q)return;const b=board.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);svg.innerHTML='<defs><marker id="arrowHead" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#facc15"/></marker></defs>';play.interaction.connAnswers.forEach((ans,i)=>{if(!ans)return;const ai=play.interaction.connOptions.findIndex(a=>a===ans);const qel=document.getElementById('connQ'+i),ael=document.getElementById('connA'+ai);if(!qel||!ael)return;const qr=qel.getBoundingClientRect(),ar=ael.getBoundingClientRect();const x1=qr.left+qr.width/2-b.left,y1=qr.bottom-b.top,x2=ar.left+ar.width/2-b.left,y2=ar.top-b.top;const mid=(y1+y2)/2;const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M ${x1} ${y1} C ${x1} ${mid}, ${x2} ${mid}, ${x2} ${y2}`);path.setAttribute('marker-end','url(#arrowHead)');if(play.answered)path.classList.add(ans===q.pairs[i].right?'correct':'wrong');svg.appendChild(path)})}
+window.addEventListener('resize',()=>{if(view==='play'&&play?.pool?.[play.current]?.type==='connecting')drawConnectionLines()});
+function submitConnecting(){if(play.answered)return;playReady();const q=play.pool[play.current],st=play.interaction;const ok=q.pairs.every((p,i)=>st.connAnswers[i]===p.right);document.querySelectorAll('.conn-question').forEach((el,i)=>el.classList.add(st.connAnswers[i]===q.pairs[i].right?'correct':'wrong'));document.querySelectorAll('.conn-answer').forEach((el)=>{const val=el.dataset.value;const source=st.connAnswers.findIndex(v=>v===val);if(source>=0)el.classList.add(val===q.pairs[source].right?'correct':'wrong')});setTimeout(drawConnectionLines,0);finishAnswer(ok,ok?'وصّلتِ الإجابات بطريقة صحيحة.':'تحتاج التوصيلات إلى مراجعة.')}
+
+function renderFinal(){const g=currentGame();const total=play.pool.length;const percent=Math.round((play.score/Math.max(1,total))*100);const msg=percent===100?g.finalExcellent:(percent>=70?g.finalGood:g.finalTry);return `<div class="final"><div class="card center"><h2>🏁 انتهت اللعبة</h2><div class="score-big">${play.score}/${total}</div><p class="muted">${escapeHTML(msg)}</p><div class="row" style="justify-content:center;margin-top:15px"><button class="btn ok" onclick="play=null;render()">إعادة اللعب</button><button class="btn secondary" onclick="window.print()">طباعة النتيجة / الشهادة</button></div></div><div class="certificate"><h2>شهادة تميّز</h2><p>تُمنح هذه الشهادة إلى</p><div class="name">${escapeHTML(play.playerName||'مشاركة')}</div><p>لمشاركتها في ${escapeHTML(g.title)}<br>النتيجة: ${percent}% — ${play.score} من ${total}<br>${escapeHTML(g.school||'')}</p></div></div>`}
+
+function burst(x,y){['⭐','🌟','🎉','✨','🏆'].forEach(e=>{const el=document.createElement('div');el.className='confetti';el.textContent=e;el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--dx',(Math.random()*160-80)+'px');el.style.setProperty('--dy',(-70-Math.random()*100)+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),950)})}
+
+
+/* === Manarat advanced online-ready product layer v10 === */
+const ADVANCED_PRODUCT_VERSION='v10_online_ready_20260426';
+const ADVANCED_MODE_KEY='manaratAccessMode_v10';
+const ADVANCED_AUTO_BACKUP_KEY='manaratAutoBackups_v10';
+const ADVANCED_DB_NAME='manarat_games_indexeddb_v10';
+const ADVANCED_DB_STORE='snapshots';
+const ADVANCED_DB_SNAPSHOT='latest-platform-snapshot';
+const MANARAT_STUDENT_LINK_MODE=new URLSearchParams(location.search).get('mode')==='student'||new URLSearchParams(location.search).get('student')==='1';
+// افتح نسخة صاحب المنصة دائمًا بوضع المدير/المعلمة، ولا تجعل آخر وضع محفوظ في المتصفح يحبس أدوات التحرير.
+// عند الرغبة في مشاركة نسخة طالبة فقط استخدم الرابط نفسه مع ?mode=student أو ?student=1.
+let accessMode=MANARAT_STUDENT_LINK_MODE?'student':'teacher';
+try{localStorage.setItem(ADVANCED_MODE_KEY,accessMode)}catch(e){}
+let __advancedCloudTimer=null;
+let __advancedMirrorTimer=null;
+
+function ensureAdvancedDefaults(){
+  platform.accessMode=platform.accessMode||accessMode||'teacher';
+  platform.online=platform.online||{
+    enabled:false,
+    provider:'offline',
+    platformId:'manarat-'+Math.random().toString(36).slice(2,8),
+    firebaseDatabaseURL:'',
+    firebaseAuthToken:'',
+    googleSheetsWebhook:'',
+    autoSync:false,
+    lastSync:'',
+    lastStatus:'offline'
+  };
+  platform.certificate=platform.certificate||{
+    title:'شهادة تميّز',
+    subtitle:'تُمنح هذه الشهادة إلى',
+    footer:'مع تمنياتنا بدوام التميز والإبداع',
+    signature:'',
+    showLogo:true
+  };
+  platform.report=platform.report||{
+    passPercent:70,
+    showRecommendations:true
+  };
+  (games||[]).forEach(g=>{
+    g.certificate=g.certificate||{};
+    g.dashboard=g.dashboard||{trackAnswers:true};
+    g.questionCount=Math.min(Number(g.questionCount)||((g.questions||[]).length),(g.questions||[]).length);
+    (g.questions||[]).forEach(q=>{
+      q.skill=q.skill||'';
+      q.level=q.level||'';
+      q.unit=q.unit||'';
+      q.objective=q.objective||'';
+    });
+  });
+}
+function teacherGuard(msg='هذه الأداة مخصصة لوضع المعلمة فقط.'){
+  if(accessMode!=='teacher'){toast(msg,'#ef4444');return false}
+  return true;
+}
+function setAccessMode(mode){
+  accessMode=mode==='student'?'student':'teacher';
+  platform.accessMode=accessMode;
+  localStorage.setItem(ADVANCED_MODE_KEY,accessMode);
+  saveAll();
+  render();
+  toast(accessMode==='teacher'?'تم تفعيل وضع المعلمة':'تم تفعيل وضع الطالبة');
+}
+function requestTeacherMode(){
+  if(accessMode==='teacher')return;
+  // هذه نسخة المدير: الرجوع لوضع التحرير مباشر بدون كود حتى لا يُغلق صاحب المنصة خارج أدواته.
+  setAccessMode('teacher');
+}
+function copyStudentLink(){
+  const url=new URL(location.href);
+  url.searchParams.set('mode','student');
+  navigator.clipboard?.writeText(url.toString()).then(()=>toast('تم نسخ رابط وضع الطالبة')).catch(()=>{prompt('انسخي رابط وضع الطالبة:',url.toString());});
+}
+function onlineStatusLabel(){
+  const o=platform.online||{};
+  if(!o.enabled||o.provider==='offline')return {text:'Offline',cls:'offline',dot:false};
+  if(o.lastStatus==='synced')return {text:'Online متزامن',cls:'online',dot:true};
+  if(o.lastStatus==='error')return {text:'Online يحتاج مراجعة',cls:'offline',dot:false};
+  return {text:'Online جاهز',cls:'online',dot:true};
+}
+function renderModeRibbon(){
+  const s=onlineStatusLabel();
+  return `<div class="mode-ribbon no-print">
+    <div class="mode-left">
+      <span class="mode-chip ${accessMode==='teacher'?'teacher':'student'}">${accessMode==='teacher'?'🛡️ وضع المدير / المعلمة':'👧 وضع الطالبة'}</span>
+      <span class="mode-chip ${s.cls}"><span class="online-dot ${s.dot?'on':''}"></span>${s.text}</span>
+      <span class="mode-chip">🧩 ${ADVANCED_PRODUCT_VERSION}</span>
+    </div>
+    <div class="mode-right">
+      ${accessMode==='teacher'
+        ?`<button class="btn small secondary teacher-only" onclick="setAccessMode('student')">معاينة كطالبة</button><button class="btn small ghost teacher-only" onclick="copyStudentLink()">نسخ رابط الطالبة</button>`
+        :`<button class="btn small ok" onclick="requestTeacherMode()">فتح وضع المدير / المعلمة</button>`}
+      <button class="btn small ghost" onclick="openImpactReport()">📄 تقرير قياس الأثر</button>
+      <button class="btn small ghost teacher-only" onclick="syncToCloud()">☁ مزامنة Online</button>
+    </div>
+  </div>`;
+}
+function applyAdvancedUI(){
+  ensureAdvancedDefaults();
+  if(SINGLE_GAME_LOCKED_INFO)return;
+  const top=document.querySelector('.topbar');
+  if(top && !document.querySelector('.mode-ribbon')){
+    top.insertAdjacentHTML('afterend',renderModeRibbon());
+  }
+  if(accessMode!=='teacher'){
+    document.querySelectorAll('.teacher-only').forEach(el=>el.classList.add('teacher-only-hidden'));
+    document.querySelectorAll('.tabs .tab-btn').forEach(btn=>{
+      const txt=btn.textContent||'';
+      if(txt.includes('الأسئلة')||txt.includes('الطالبات')||txt.includes('تخصيص'))btn.classList.add('teacher-only-hidden');
+    });
+    document.querySelectorAll('button').forEach(btn=>{
+      const t=btn.textContent||'';
+      const unsafe=['إضافة لعبة','استيراد','حذف','تخصيص','الأسئلة','نسخ','تصدير HTML','تصدير JSON','نسخة احتياطية','استعادة','حفظ نسخة','مسح الكاش','فحص المنصة','تنزيل تقرير الفحص'];
+      if(unsafe.some(x=>t.includes(x)))btn.classList.add('teacher-only-hidden');
+    });
+  }
+}
+const __baseRender=render;
+render=function(){__baseRender();applyAdvancedUI();};
+
+const __baseGo=go;
+go=function(v){
+  if(SINGLE_GAME_LOCKED_INFO)v='play';
+  if(accessMode!=='teacher' && !['home','play','leaderboard'].includes(v)){toast('هذا القسم متاح في وضع المعلمة فقط','#ef4444');return;}
+  __baseGo(v);
+};
+
+function openAdvancedDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){reject(new Error('IndexedDB غير مدعوم'));return;}
+    const req=indexedDB.open(ADVANCED_DB_NAME,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(ADVANCED_DB_STORE))db.createObjectStore(ADVANCED_DB_STORE,{keyPath:'id'});};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function saveSnapshotToIndexedDB(){
+  try{
+    const db=await openAdvancedDB();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(ADVANCED_DB_STORE,'readwrite');
+      tx.objectStore(ADVANCED_DB_STORE).put({id:ADVANCED_DB_SNAPSHOT,updatedAt:new Date().toISOString(),platform:structuredClone(platform),games:structuredClone(games),results:structuredClone(results)});
+      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+    });
+    db.close();
+  }catch(e){console.warn('IndexedDB mirror skipped',e);}
+}
+async function loadSnapshotFromIndexedDB(){
+  try{
+    const db=await openAdvancedDB();
+    const snap=await new Promise((resolve,reject)=>{
+      const tx=db.transaction(ADVANCED_DB_STORE,'readonly');
+      const req=tx.objectStore(ADVANCED_DB_STORE).get(ADVANCED_DB_SNAPSHOT);
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });
+    db.close();
+    return snap||null;
+  }catch(e){return null;}
+}
+function scheduleIndexedDBMirror(){
+  clearTimeout(__advancedMirrorTimer);
+  __advancedMirrorTimer=setTimeout(saveSnapshotToIndexedDB,350);
+}
+function saveAutoBackup(){
+  try{
+    const list=loadJSON(ADVANCED_AUTO_BACKUP_KEY,[]);
+    list.unshift({at:new Date().toISOString(),platform:structuredClone(platform),games:structuredClone(games),results:structuredClone(results)});
+    saveJSON(ADVANCED_AUTO_BACKUP_KEY,list.slice(0,5));
+  }catch(e){console.warn(e);}
+}
+function renderAutoBackups(){
+  const list=loadJSON(ADVANCED_AUTO_BACKUP_KEY,[]);
+  if(!list.length)return '<p class="muted">لا توجد نسخ تلقائية بعد.</p>';
+  return `<table class="report-table"><thead><tr><th>النسخة</th><th>التاريخ</th><th>الألعاب</th><th>إجراء</th></tr></thead><tbody>${list.map((b,i)=>`<tr><td>${i+1}</td><td>${new Date(b.at).toLocaleString('ar-QA')}</td><td>${(b.games||[]).length}</td><td><button class="btn small secondary" onclick="restoreAutoBackup(${i})">استعادة</button></td></tr>`).join('')}</tbody></table>`;
+}
+function restoreAutoBackup(index){
+  if(!teacherGuard())return;
+  const list=loadJSON(ADVANCED_AUTO_BACKUP_KEY,[]);
+  const b=list[index]; if(!b){toast('النسخة غير موجودة','#ef4444');return;}
+  if(!confirm('سيتم استبدال بيانات المنصة بالنسخة التلقائية المحددة. هل تريدين المتابعة؟'))return;
+  platform=b.platform||platform;games=(b.games||[]).map(g=>prepareImportedGame(g));results=Array.isArray(b.results)?b.results:[];
+  selectedGameId=games[0]?.id||null;saveAll();view='home';render();toast('تمت استعادة النسخة التلقائية');
+}
+const __baseSaveAll=saveAll;
+saveAll=function(){
+  ensureAdvancedDefaults();
+  platform.updatedAt=new Date().toISOString();
+  __baseSaveAll();
+  scheduleIndexedDBMirror();
+  saveAutoBackup();
+  if(platform.online?.autoSync)scheduleCloudSync();
+};
+
+const __baseNormalizeOneQuestion=normalizeOneQuestion;
+normalizeOneQuestion=function(q,i=0){
+  const n=__baseNormalizeOneQuestion(q,i);
+  if(n){
+    n.skill=String(q.skill??q['المهارة']??'').trim();
+    n.level=String(q.level??q['المستوى']??'').trim();
+    n.unit=String(q.unit??q['الوحدة']??'').trim();
+    n.objective=String(q.objective??q['الهدف']??'').trim();
+  }
+  return n;
+};
+
+const __baseRenderQuestionEditor=renderQuestionEditor;
+renderQuestionEditor=function(q){
+  const html=__baseRenderQuestionEditor(q);
+  if(!q)return html;
+  const meta=`<div class="advanced-section"><h3>تصنيف السؤال التعليمي</h3>
+    <div class="grid4">
+      <div class="field"><label>المهارة</label><input id="qSkill" value="${escapeAttr(q.skill||'')}" placeholder="مثال: فهم المقروء"></div>
+      <div class="field"><label>المستوى</label><select id="qLevel"><option value="" ${!q.level?'selected':''}>غير محدد</option>${['سهل','متوسط','متقدم'].map(x=>`<option value="${x}" ${q.level===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="field"><label>الوحدة / الدرس</label><input id="qUnit" value="${escapeAttr(q.unit||'')}" placeholder="مثال: الوحدة الأولى"></div>
+      <div class="field"><label>الهدف التعليمي</label><input id="qObjective" value="${escapeAttr(q.objective||'')}" placeholder="هدف السؤال"></div>
+    </div>
+    <div class="row"><button class="btn small secondary" onclick="previewEditorQuestion()">معاينة السؤال</button><button class="btn small ghost" onclick="convertEditorToTrueFalse()">تحويل إلى صح وخطأ</button><button class="btn small ghost" onclick="convertEditorToMCQ()">تحويل إلى اختيار من متعدد</button></div>
+    <div id="questionPreviewBox" class="inline-preview hidden"></div>
+  </div>`;
+  return html.replace('<div class="field"><label>شرح/تعليق بعد الإجابة اختياري</label>',meta+'<div class="field"><label>شرح/تعليق بعد الإجابة اختياري</label>');
+};
+function previewEditorQuestion(){
+  const box=document.getElementById('questionPreviewBox'); if(!box)return;
+  const type=document.getElementById('qType')?.value||'multiple_choice';
+  const textQ=document.getElementById('qText')?.value||'';
+  box.classList.remove('hidden');
+  box.innerHTML=`<strong>${escapeHTML(typeName(type))}</strong><p class="muted">${escapeHTML(textQ||'اكتبي نص السؤال أولًا')}</p>`;
+}
+function convertEditorToTrueFalse(){
+  const qType=document.getElementById('qType'); if(!qType)return;
+  qType.value='true_false';refreshEditorType();toast('تم تحويل النموذج إلى صح وخطأ، راجعي الإجابة الصحيحة قبل الحفظ');
+}
+function convertEditorToMCQ(){
+  const qType=document.getElementById('qType'); if(!qType)return;
+  qType.value='multiple_choice';refreshEditorType();toast('تم تحويل النموذج إلى اختيار من متعدد');
+}
+saveQuestionFromEditor=function(){
+  if(!teacherGuard())return;
+  const g=currentGame();const type=document.getElementById('qType').value;
+  let q={id:editingQuestionId||uid('q'),type,emoji:document.getElementById('qEmoji').value.trim(),text:document.getElementById('qText').value.trim(),image:tempQuestionImage,explanation:document.getElementById('qExplanation').value.trim(),
+    skill:document.getElementById('qSkill')?.value.trim()||'',level:document.getElementById('qLevel')?.value||'',unit:document.getElementById('qUnit')?.value.trim()||'',objective:document.getElementById('qObjective')?.value.trim()||''};
+  if(!q.text){toast('نص السؤال مطلوب','var(--danger)');return}
+  if(type==='matching'||type==='connecting'){
+    q.pairs=document.getElementById('qPairs').value.split(/\n+/).map(line=>line.split('|')).map(a=>({left:(a[0]||'').trim(),right:(a[1]||'').trim()})).filter(p=>p.left&&p.right);
+    if(q.pairs.length<2){toast('أضيفي زوجين على الأقل','var(--danger)');return}
+  }else if(type==='ordering'){
+    q.items=document.getElementById('qItems').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(q.items.length<2){toast('أضيفي عنصرين على الأقل','var(--danger)');return}
+  }else{
+    const count=type==='true_false'?2:4;
+    q.options=Array.from({length:count},(_,i)=>document.getElementById('qOpt'+i).value.trim());
+    if(q.options.some(x=>!x)){toast('املئي كل الاختيارات','var(--danger)');return}
+    q.correct=Number(document.getElementById('qCorrect').value)||0;
+  }
+  const normalized=normalizeOneQuestion(q); if(!normalized){toast('بيانات السؤال غير مكتملة','var(--danger)');return}
+  const idx=g.questions.findIndex(x=>String(x.id)===String(editingQuestionId));
+  if(idx>=0)g.questions[idx]=normalized;else g.questions.push(normalized);
+  editingQuestionId=null;tempQuestionImage=null;saveAll();render();toast('تم حفظ السؤال مع التصنيف التعليمي')
+};
+
+function uniqueValues(arr,key){return [...new Set((arr||[]).map(x=>String(x?.[key]||'').trim()).filter(Boolean))].sort();}
+const __baseRenderSplash=renderSplash;
+renderSplash=function(){
+  const g=currentGame();
+  const opts=(g.students||[]).map(s=>`<option value="${escapeAttr(s)}">${escapeHTML(s)}</option>`).join('');
+  const skills=uniqueValues(g.questions,'skill'), levels=uniqueValues(g.questions,'level'), units=uniqueValues(g.questions,'unit');
+  return `<div class="splash"><div class="hero" data-icon="${escapeAttr(g.icon||'🎮')}"><h2>${escapeHTML(g.title)}</h2><p>${escapeHTML(g.subtitle||'اختبار تفاعلي لطالبات الصف')}</p><div class="row"><span class="pill">🏫 ${escapeHTML(g.school||'')}</span><span class="pill">👩‍🏫 ${escapeHTML(g.teacher||'')}</span><span class="pill">📚 ${escapeHTML(g.grade||'')}</span><span class="pill">⏱ ${g.questionTime||60} ثانية</span></div></div>
+  <div class="card launch-card"><h2>جاهزة للانطلاق؟</h2><p class="launch-hint">اختاري نمط اللعب والفلاتر التعليمية. في وضع الطالبة تظهر اللعبة فقط دون أدوات التحرير.</p>
+    <div class="field"><label>اسم الطالبة / الفريق</label><input id="playerName" placeholder="اكتبي الاسم هنا"></div>
+    <div class="field"><label>أو اختاري طالبة من القائمة</label><select id="playerNameSelect"><option value="">اختاري طالبة</option>${opts}</select></div>
+    <div class="grid"><div class="field"><label>اسم الفريق الأول</label><input id="teamOneName" value="الفريق الأول"></div><div class="field"><label>اسم الفريق الثاني</label><input id="teamTwoName" value="الفريق الثاني"></div></div>
+    <div class="field"><label>نمط اللعب</label><select id="playMode">
+      <option value="individual">فردي</option><option value="teams">فريقان</option><option value="random">اختيار طالبة عشوائي</option><option value="wheel">عجلة الطالبات</option><option value="speed">تحدي سريع</option><option value="stars">نمط النجوم</option><option value="golden">السؤال الذهبي</option>
+    </select></div>
+    <div class="advanced-section"><h3>فلترة الأسئلة قبل التشغيل</h3><div class="grid3">
+      <div class="field"><label>حسب المهارة</label><select id="filterSkill"><option value="">كل المهارات</option>${skills.map(x=>`<option value="${escapeAttr(x)}">${escapeHTML(x)}</option>`).join('')}</select></div>
+      <div class="field"><label>حسب المستوى</label><select id="filterLevel"><option value="">كل المستويات</option>${levels.map(x=>`<option value="${escapeAttr(x)}">${escapeHTML(x)}</option>`).join('')}</select></div>
+      <div class="field"><label>حسب الوحدة</label><select id="filterUnit"><option value="">كل الوحدات</option>${units.map(x=>`<option value="${escapeAttr(x)}">${escapeHTML(x)}</option>`).join('')}</select></div>
+    </div></div>
+    <button class="btn ok" style="width:100%;font-size:18px;padding:16px" onclick="startGame()">${escapeHTML(g.startButton||'ابدئي اللعبة')}</button>
+  </div></div>`;
+};
+function calculateQuestionMaxScore(qIndex,mode,total){
+  if(mode==='speed')return 2;
+  if(mode==='golden'&&qIndex===total-1)return 3;
+  return 1;
+}
+function startGame(){
+  const g=currentGame();
+  let pool=normalizeQuestionBank(g.questions||[]);
+  const fs=document.getElementById('filterSkill')?.value||'';
+  const fl=document.getElementById('filterLevel')?.value||'';
+  const fu=document.getElementById('filterUnit')?.value||'';
+  if(fs)pool=pool.filter(q=>q.skill===fs);
+  if(fl)pool=pool.filter(q=>q.level===fl);
+  if(fu)pool=pool.filter(q=>q.unit===fu);
+  if(!pool.length){toast('لا توجد أسئلة مطابقة للفلاتر المختارة','#ef4444');return;}
+  if(g.randomize)pool=shuffleArray(pool);
+  const n=Math.min(Number(g.questionCount)||pool.length,pool.length);pool=pool.slice(0,n);
+  const selected=document.getElementById('playerNameSelect')?.value.trim()||'';
+  const typed=document.getElementById('playerName')?.value.trim()||'';
+  const mode=document.getElementById('playMode')?.value||'individual';
+  const t1=document.getElementById('teamOneName')?.value.trim()||'الفريق الأول';
+  const t2=document.getElementById('teamTwoName')?.value.trim()||'الفريق الثاني';
+  const effectiveTime=Number(mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);
+  let firstName=selected||typed||'مشاركة';
+  if(['random','wheel'].includes(mode))firstName=pickRandomStudent()||firstName;
+  if(mode==='teams')firstName=t1;
+  const maxScore=pool.reduce((sum,_,i)=>sum+calculateQuestionMaxScore(i,mode,pool.length),0);
+  play={active:true,done:false,pool,current:0,score:0,maxScore,answered:false,mode,playerName:firstName,manualName:typed,selectedName:selected,startTs:Date.now(),timeLeft:effectiveTime,interaction:{},answerLog:[],teams:[{name:t1,score:0},{name:t2,score:0}],activeTeam:0,randomStudent:['random','wheel'].includes(mode)?firstName:'',filters:{skill:fs,level:fl,unit:fu}};
+  playReady();render();
+};
+modeName=function(mode){return ({individual:'فردي',teams:'فريقان',random:'اختيار طالبة عشوائي',wheel:'عجلة الطالبات',speed:'تحدي سريع',stars:'نمط النجوم',golden:'السؤال الذهبي'}[mode]||'فردي')};
+const __baseGetCurrentParticipant=getCurrentParticipant;
+getCurrentParticipant=function(){
+  if(!play)return 'مشاركة';
+  if(play.mode==='teams')return play.teams?.[play.activeTeam]?.name||'الفريق';
+  if(['random','wheel'].includes(play.mode))return play.randomStudent||play.playerName||'طالبة عشوائية';
+  return play.playerName||'مشاركة';
+};
+const __baseSelectMCQ=selectMCQ;
+selectMCQ=function(idx,event){
+  if(play?.pool?.[play.current])play.lastSelectedAnswer=(play.pool[play.current].options||[])[idx]||'';
+  __baseSelectMCQ(idx,event);
+};
+finishAnswer=function(correct,msg){
+  if(play.answered)return;
+  clearInterval(timerInterval);
+  const q=play.pool[play.current];
+  const g=currentGame();
+  const totalTime=Number(play.mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);
+  const spent=Math.max(0,totalTime-Number(play.timeLeft||0));
+  const add=correct?calculateQuestionMaxScore(play.current,play.mode,play.pool.length):0;
+  play.answered=true;
+  if(!Array.isArray(play.answerLog))play.answerLog=[];
+  play.answerLog.push({qid:q.id,text:q.text,type:q.type,skill:q.skill||'',level:q.level||'',unit:q.unit||'',objective:q.objective||'',correct:!!correct,selected:play.lastSelectedAnswer||'',right:correctSummary(q),timeSpent:spent,points:add});
+  if(correct){
+    play.score+=add;
+    if(play.mode==='teams'&&play.teams?.[play.activeTeam])play.teams[play.activeTeam].score+=add;
+    playCorrect();
+  }else playWrong();
+  const fb=document.getElementById('feedback');
+  if(fb){
+    const stars=play.mode==='stars'&&correct?`<br>⭐ حصلتِ على نجمة جديدة!`:'';
+    const golden=play.mode==='golden'&&play.current===play.pool.length-1?`<br>🏆 هذا هو السؤال الذهبي وقيمته ${calculateQuestionMaxScore(play.current,play.mode,play.pool.length)} نقاط.`:'';
+    fb.className='feedback show '+(correct?'ok':'bad');
+    fb.innerHTML=`${escapeHTML(msg||'')} ${stars}${golden}${(!correct&&g.showCorrect)?`<br>الإجابة الصحيحة: <strong>${escapeHTML(correctSummary(q))}</strong>`:''}${q.explanation?`<br>${escapeHTML(q.explanation)}`:''}`;
+  }
+  const ar=document.getElementById('actionRow');
+  if(ar)ar.innerHTML=`<button class="btn" onclick="nextQuestion()">${play.current<play.pool.length-1?'السؤال التالي ←':'عرض النتيجة 🏁'}</button><button class="btn ghost" onclick="finishGame()">إنهاء الآن</button>`;
+};
+nextQuestion=function(){
+  playClick();play.current++;
+  if(play.current>=play.pool.length)finishGame();
+  else{
+    play.answered=false;play.lastSelectedAnswer='';
+    const g=currentGame();play.timeLeft=Number(play.mode==='speed'?Math.min(Number(g.questionTime)||60,15):Number(g.questionTime)||60);
+    play.interaction={};
+    if(play.mode==='teams')play.activeTeam=(play.activeTeam+1)%2;
+    if(['random','wheel'].includes(play.mode)){const n=pickRandomStudent();if(n){play.randomStudent=n;play.playerName=n}}
+    render();
+  }
+};
+finishGame=function(){
+  clearInterval(timerInterval);play.done=true;
+  const g=currentGame();const total=play.pool.length;const maxScore=play.maxScore||total;
+  const percent=Math.round((play.score/Math.max(1,maxScore))*100);const time=Math.round((Date.now()-play.startTs)/1000);
+  let displayName=getCurrentParticipant();
+  if(play.mode==='teams'){displayName=`${play.teams[0].name} ${play.teams[0].score} - ${play.teams[1].score} ${play.teams[1].name}`}
+  const row={name:displayName,score:play.score,total:maxScore,questionTotal:total,percent,time,mode:play.mode,filters:play.filters||{},answers:structuredClone(play.answerLog||[]),date:new Date().toLocaleString('ar-QA'),createdAt:new Date().toISOString()};
+  g.leaderboard=g.leaderboard||[];g.leaderboard.push(row);results.push({...row,game:g.title,gameId:g.id});saveAll();render();
+};
+renderFinal=function(){
+  const g=currentGame();const total=play.pool.length;const maxScore=play.maxScore||total;const percent=Math.round((play.score/Math.max(1,maxScore))*100);
+  const msg=percent===100?g.finalExcellent:(percent>=70?g.finalGood:g.finalTry);
+  const cert={...(platform.certificate||{}),...(g.certificate||{})};
+  const logo=(cert.showLogo!==false&&(g.logo||platform.logo))?`<img src="${g.logo||platform.logo}" style="max-height:64px;max-width:140px;object-fit:contain;margin:0 auto 10px;display:block">`:'';
+  return `<div class="final"><div class="card center"><h2>🏁 انتهت اللعبة</h2><div class="score-big">${play.score}/${maxScore}</div><p class="muted">${escapeHTML(msg)}</p><div class="row" style="justify-content:center;margin-top:15px"><button class="btn ok" onclick="play=null;render()">إعادة اللعب</button><button class="btn secondary" onclick="window.print()">طباعة النتيجة / الشهادة</button><button class="btn ghost" onclick="openImpactReport()">تقرير قياس الأثر</button></div></div><div class="certificate">${logo}<h2>${escapeHTML(cert.title||'شهادة تميّز')}</h2><p>${escapeHTML(cert.subtitle||'تُمنح هذه الشهادة إلى')}</p><div class="name">${escapeHTML(play.playerName||getCurrentParticipant()||'مشاركة')}</div><p>لمشاركتها في ${escapeHTML(g.title)}<br>النتيجة: ${percent}% — ${play.score} من ${maxScore}<br>${escapeHTML(g.school||'')}</p><p>${escapeHTML(cert.footer||'')}</p>${cert.signature?`<p><strong>${escapeHTML(cert.signature)}</strong></p>`:''}</div></div>`;
+};
+
+function gameAnalytics(g=currentGame()){
+  const rows=(g?.leaderboard||[]);
+  const attempts=rows.length;
+  const avg=attempts?Math.round(rows.reduce((s,r)=>s+Number(r.percent||0),0)/attempts):0;
+  const best=attempts?Math.max(...rows.map(r=>Number(r.percent||0))):0;
+  const avgTime=attempts?Math.round(rows.reduce((s,r)=>s+Number(r.time||0),0)/attempts):0;
+  const questionMap={};
+  rows.forEach(r=>(r.answers||[]).forEach(a=>{
+    const key=a.qid||a.text;
+    questionMap[key]=questionMap[key]||{text:a.text,type:a.type,skill:a.skill,level:a.level,total:0,wrong:0,correct:0,avgTime:0};
+    questionMap[key].total++; if(a.correct)questionMap[key].correct++; else questionMap[key].wrong++;
+    questionMap[key].avgTime+=Number(a.timeSpent||0);
+  }));
+  const difficult=Object.values(questionMap).map(x=>({...x,wrongRate:x.total?Math.round((x.wrong/x.total)*100):0,avgTime:x.total?Math.round(x.avgTime/x.total):0})).sort((a,b)=>b.wrongRate-a.wrongRate||b.total-a.total).slice(0,8);
+  return {attempts,avg,best,avgTime,difficult};
+}
+function renderAnalyticsBlock(g=currentGame()){
+  const a=gameAnalytics(g);
+  const pass=Number(platform.report?.passPercent||70);
+  return `<div class="advanced-section"><h3>📊 لوحة قياس الأثر</h3>
+    <div class="analytics-grid">
+      <div class="analytics-card"><strong>${a.attempts}</strong><span>عدد المحاولات</span></div>
+      <div class="analytics-card"><strong>${a.avg}%</strong><span>متوسط الأداء</span></div>
+      <div class="analytics-card"><strong>${a.best}%</strong><span>أعلى نتيجة</span></div>
+      <div class="analytics-card"><strong>${a.avgTime}s</strong><span>متوسط الزمن</span></div>
+    </div>
+    <div class="bar-wrap"><div class="bar-fill" style="--w:${Math.min(100,a.avg)}%"></div></div>
+    <p class="muted" style="margin-top:10px">نسبة الإتقان المستهدفة: ${pass}%. ${a.avg>=pass?'✅ المستوى العام جيد.':'⚠ يفضّل تنفيذ نشاط علاجي للأسئلة الصعبة.'}</p>
+    <h3 style="margin-top:16px">أصعب الأسئلة</h3>
+    ${a.difficult.length?`<table class="report-table"><thead><tr><th>السؤال</th><th>المهارة</th><th>المستوى</th><th>نسبة الخطأ</th><th>المحاولات</th></tr></thead><tbody>${a.difficult.map(x=>`<tr><td>${escapeHTML((x.text||'').slice(0,120))}</td><td>${escapeHTML(x.skill||'-')}</td><td>${escapeHTML(x.level||'-')}</td><td>${x.wrongRate}%</td><td>${x.total}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">ستظهر الأسئلة الصعبة بعد تشغيل اللعبة وحفظ نتائج تفصيلية.</p>'}
+  </div>`;
+}
+const __baseRenderLeaderboard=renderLeaderboard;
+renderLeaderboard=function(){
+  const base=__baseRenderLeaderboard();
+  const g=currentGame();
+  return base.replace('</div>',`<div class="row no-print" style="margin-top:12px"><button class="btn secondary" onclick="exportCurrentGameResultsCSV()">تصدير نتائج اللعبة CSV</button><button class="btn secondary" onclick="exportDetailedAnswersCSV()">تصدير تحليل الأسئلة CSV</button><button class="btn ghost" onclick="openImpactReport()">تقرير قياس الأثر</button><button class="btn ghost" onclick="window.print()">طباعة</button></div>${renderAnalyticsBlock(g)}</div>`);
+};
+function exportDetailedAnswersCSV(){
+  const g=currentGame(); if(!g)return;
+  const header=['اللعبة','المشاركة','السؤال','النوع','المهارة','المستوى','الوحدة','صحيح','إجابة الطالبة','الإجابة الصحيحة','الزمن','النقاط','التاريخ'];
+  const lines=[header.map(csvEscape).join(',')];
+  (g.leaderboard||[]).forEach(r=>(r.answers||[]).forEach(a=>lines.push([g.title,r.name,a.text,typeName(a.type),a.skill,a.level,a.unit,a.correct?'نعم':'لا',a.selected,a.right,a.timeSpent,a.points,r.date].map(csvEscape).join(','))));
+  downloadTextFile('\ufeff'+lines.join('\n'),sanitizeFileName(g.title)+'_تحليل_الأسئلة.csv','text/csv;charset=utf-8');
+  toast('تم تصدير تحليل الأسئلة');
+}
+function openImpactReport(){
+  const g=currentGame(); if(!g){toast('اختاري لعبة أولًا','#ef4444');return;}
+  const a=gameAnalytics(g);
+  const pass=Number(platform.report?.passPercent||70);
+  const rec=a.avg>=pass?'يوصى بالانتقال إلى نشاط إثرائي أو تحدي أعلى.':'يوصى بتنفيذ نشاط علاجي قصير للأسئلة ذات نسبة الخطأ الأعلى، ثم إعادة اللعبة لقياس التحسن.';
+  const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير قياس الأثر</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:28px;color:#111}h1,h2{color:#075985}.box{border:1px solid #ddd;border-radius:14px;padding:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:#0f766e}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #ddd;padding:9px;text-align:right;vertical-align:top}th{background:#e0f2fe}@media print{button{display:none}}</style></head><body><button onclick="window.print()">طباعة / حفظ PDF</button><h1>تقرير قياس الأثر — منصة منارة التعلم الرقمي</h1><div class="box"><h2>${escapeHTML(g.title)}</h2><p>المدرسة: ${escapeHTML(g.school||'')}<br>المعلمة: ${escapeHTML(g.teacher||'')}<br>الصف: ${escapeHTML(g.grade||'')}<br>تاريخ التقرير: ${new Date().toLocaleString('ar-QA')}</p></div><div class="grid"><div class="stat"><b>${a.attempts}</b>محاولات</div><div class="stat"><b>${a.avg}%</b>متوسط</div><div class="stat"><b>${a.best}%</b>أعلى نتيجة</div><div class="stat"><b>${a.avgTime}s</b>متوسط الزمن</div></div><div class="box"><h2>التوصية التعليمية</h2><p>${rec}</p></div><div class="box"><h2>أصعب الأسئلة</h2>${a.difficult.length?`<table><tr><th>السؤال</th><th>المهارة</th><th>المستوى</th><th>نسبة الخطأ</th><th>المحاولات</th></tr>${a.difficult.map(x=>`<tr><td>${escapeHTML(x.text||'')}</td><td>${escapeHTML(x.skill||'-')}</td><td>${escapeHTML(x.level||'-')}</td><td>${x.wrongRate}%</td><td>${x.total}</td></tr>`).join('')}</table>`:'<p>لا توجد بيانات تفصيلية بعد.</p>'}</div></body></html>`;
+  const w=window.open('','_blank'); if(w){w.document.write(html);w.document.close();} else downloadTextFile(html,'تقرير_قياس_الأثر.html','text/html;charset=utf-8');
+}
+
+async function compressImageFile(file,{maxWidth=1200,quality=.82}={}){
+  if(!file||!file.type?.startsWith('image/'))return null;
+  const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+  const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=dataUrl;});
+  const scale=Math.min(1,maxWidth/img.width);
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+  const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/jpeg',quality);
+}
+loadQuestionImage=async function(input){const f=input.files[0];if(!f)return;tempQuestionImage=await compressImageFile(f,{maxWidth:1100,quality:.84});document.getElementById('imgPreview').innerHTML=`<img class="preview-img" src="${tempQuestionImage}">`;toast('تم ضغط صورة السؤال وحفظها')};
+loadPlatformBgImage=async function(input){if(!teacherGuard())return;const f=input.files[0];if(!f)return;platform.customBgImage=await compressImageFile(f,{maxWidth:1600,quality:.80});platform.bg='image';const el=document.getElementById('platform_bg');if(el)el.value='image';saveAll();applyTheme(null);toast('تم تحميل وضغط خلفية المنصة')};
+loadPlatformLogo=async function(input){if(!teacherGuard())return;const f=input.files[0];if(!f)return;platform.logo=await compressImageFile(f,{maxWidth:400,quality:.86});saveAll();render();toast('تم تحميل وضغط شعار المنصة')};
+loadBgImage=async function(input){if(!teacherGuard())return;const f=input.files[0];if(!f)return;const g=currentGame();g.customBgImage=await compressImageFile(f,{maxWidth:1600,quality:.80});g.bg='image';const el=document.getElementById('set_bg');if(el)el.value='image';saveAll();applyTheme(g);toast('تم تحميل وضغط الخلفية')};
+loadLogo=async function(input){if(!teacherGuard())return;const f=input.files[0];if(!f)return;const g=currentGame();g.logo=await compressImageFile(f,{maxWidth:400,quality:.86});saveAll();render();toast('تم تحميل وضغط الشعار')};
+loadGameIconImage=async function(input){if(!teacherGuard())return;const f=input.files[0];if(!f)return;const g=currentGame();g.iconImage=await compressImageFile(f,{maxWidth:300,quality:.86});saveAll();const prev=document.getElementById('gameIconPreview');if(prev)prev.innerHTML=`<img class="preview-img" src="${g.iconImage}">`;toast('تم تحميل وضغط أيقونة اللعبة')};
+loadGameCoverImage=async function(input){if(!teacherGuard())return;const f=input.files[0];if(!f)return;const g=currentGame();g.coverImage=await compressImageFile(f,{maxWidth:900,quality:.82});saveAll();const prev=document.getElementById('gameCoverPreview');if(prev)prev.innerHTML=`<img class="preview-img" src="${g.coverImage}">`;toast('تم تحميل وضغط صورة بطاقة اللعبة')};
+
+function renderOnlineSettingsPanel(){
+  const o=platform.online||{};
+  return `<div class="advanced-section teacher-only"><h3>☁ تجهيز النسخة Online</h3>
+    <div class="online-status"><div><strong>حالة الاتصال:</strong> ${escapeHTML(onlineStatusLabel().text)}<br><span class="muted">تعمل المنصة Offline دائمًا، ويمكن تفعيل Firebase أو Google Sheets عند رفعها على استضافة.</span></div><span class="online-dot ${onlineStatusLabel().dot?'on':''}"></span></div>
+    <div class="grid3"><div class="field"><label>المزوّد</label><select id="online_provider"><option value="offline" ${o.provider==='offline'?'selected':''}>Offline فقط</option><option value="firebase" ${o.provider==='firebase'?'selected':''}>Firebase Realtime Database</option><option value="sheets" ${o.provider==='sheets'?'selected':''}>Google Sheets Webhook</option></select></div><div class="field"><label>معرّف المنصة</label><input id="online_platformId" value="${escapeAttr(o.platformId||'')}"></div><div class="field"><label>مزامنة تلقائية</label><select id="online_autoSync"><option value="false" ${!o.autoSync?'selected':''}>لا</option><option value="true" ${o.autoSync?'selected':''}>نعم</option></select></div></div>
+    <div class="field"><label>Firebase Database URL</label><input id="online_firebaseDatabaseURL" placeholder="https://PROJECT.firebaseio.com" value="${escapeAttr(o.firebaseDatabaseURL||'')}"></div>
+    <div class="field"><label>Firebase Auth Token اختياري</label><input id="online_firebaseAuthToken" placeholder="اختياري حسب قواعد الأمان" value="${escapeAttr(o.firebaseAuthToken||'')}"></div>
+    <div class="field"><label>Google Sheets Webhook URL</label><input id="online_googleSheetsWebhook" placeholder="رابط Apps Script Web App" value="${escapeAttr(o.googleSheetsWebhook||'')}"></div>
+    <div class="row"><button class="btn ok" onclick="saveOnlineSettings()">حفظ إعدادات Online</button><button class="btn secondary" onclick="syncToCloud()">رفع البيانات الآن</button><button class="btn secondary" onclick="loadFromCloud()">تحميل من السحابة</button><button class="btn ghost" onclick="exportOnlinePackage()">تنزيل حزمة التجهيز Online</button></div>
+    <p class="muted">لنسخة Online حقيقية: ارفعي هذا الملف على Netlify أو Vercel أو استضافة المدرسة، ثم فعّلي Firebase أو Google Sheets. لا تكتبي مفاتيح سرية حساسة داخل ملف عام إلا إذا كانت قواعد الأمان مضبوطة.</p>
+  </div>`;
+}
+function saveOnlineSettings(){
+  if(!teacherGuard())return;
+  platform.online=platform.online||{};
+  platform.online.provider=document.getElementById('online_provider')?.value||'offline';
+  platform.online.enabled=platform.online.provider!=='offline';
+  platform.online.platformId=document.getElementById('online_platformId')?.value.trim()||('manarat-'+Date.now());
+  platform.online.autoSync=document.getElementById('online_autoSync')?.value==='true';
+  platform.online.firebaseDatabaseURL=document.getElementById('online_firebaseDatabaseURL')?.value.trim()||'';
+  platform.online.firebaseAuthToken=document.getElementById('online_firebaseAuthToken')?.value.trim()||'';
+  platform.online.googleSheetsWebhook=document.getElementById('online_googleSheetsWebhook')?.value.trim()||'';
+  platform.online.lastStatus=platform.online.enabled?'ready':'offline';
+  saveAll();render();toast('تم حفظ إعدادات Online');
+}
+function cloudPayload(){return {version:ADVANCED_PRODUCT_VERSION,updatedAt:new Date().toISOString(),platform:structuredClone(platform),games:structuredClone(games),results:structuredClone(results)};}
+async function syncToCloud(){
+  if(!teacherGuard())return;
+  const o=platform.online||{};
+  if(!o.enabled||o.provider==='offline'){toast('فعّلي مزوّد Online أولًا من الإعدادات','#ef4444');return;}
+  try{
+    if(o.provider==='firebase'){
+      if(!o.firebaseDatabaseURL)throw new Error('أضيفي رابط Firebase Database URL');
+      const base=o.firebaseDatabaseURL.replace(/\/$/,'');
+      const auth=o.firebaseAuthToken?`?auth=${encodeURIComponent(o.firebaseAuthToken)}`:'';
+      const res=await fetch(`${base}/manaratPlatforms/${encodeURIComponent(o.platformId||'default')}.json${auth}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cloudPayload())});
+      if(!res.ok)throw new Error('Firebase sync failed');
+    }else if(o.provider==='sheets'){
+      if(!o.googleSheetsWebhook)throw new Error('أضيفي رابط Google Sheets Webhook');
+      const res=await fetch(o.googleSheetsWebhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'savePlatform',payload:cloudPayload()})});
+    }
+    platform.online.lastStatus='synced';platform.online.lastSync=new Date().toISOString();__baseSaveAll();render();toast('تمت المزامنة Online بنجاح');
+  }catch(e){platform.online.lastStatus='error';__baseSaveAll();render();toast('تعذرت المزامنة: '+e.message,'#ef4444');}
+}
+async function loadFromCloud(){
+  if(!teacherGuard())return;
+  const o=platform.online||{};
+  if(o.provider!=='firebase'||!o.firebaseDatabaseURL){toast('التحميل المباشر مدعوم هنا عبر Firebase فقط','#ef4444');return;}
+  try{
+    const base=o.firebaseDatabaseURL.replace(/\/$/,'');
+    const auth=o.firebaseAuthToken?`?auth=${encodeURIComponent(o.firebaseAuthToken)}`:'';
+    const res=await fetch(`${base}/manaratPlatforms/${encodeURIComponent(o.platformId||'default')}.json${auth}`);
+    if(!res.ok)throw new Error('لم يتم العثور على البيانات');
+    const data=await res.json();
+    if(!data||!Array.isArray(data.games))throw new Error('بيانات غير مناسبة');
+    if(!confirm('سيتم استبدال بيانات المنصة الحالية بالنسخة الموجودة Online. هل تريدين المتابعة؟'))return;
+    platform={...platform,...(data.platform||{})};games=data.games.map(g=>prepareImportedGame(g));results=Array.isArray(data.results)?data.results:[];
+    selectedGameId=games[0]?.id||null;saveAll();view='home';render();toast('تم تحميل بيانات المنصة من Online');
+  }catch(e){toast('تعذر التحميل من Online: '+e.message,'#ef4444');}
+}
+function scheduleCloudSync(){clearTimeout(__advancedCloudTimer);__advancedCloudTimer=setTimeout(()=>{if(platform.online?.enabled)syncToCloud()},1500)}
+function exportOnlinePackage(){
+  const guide=`دليل تجهيز منصة منارة التعلم الرقمي Online
+
+1) ارفعي ملف HTML النهائي على استضافة مثل Netlify أو Vercel أو استضافة المدرسة.
+2) من إعدادات المنصة اختاري Firebase أو Google Sheets.
+3) Firebase:
+   - أنشئي مشروع Firebase.
+   - فعّلي Realtime Database.
+   - ضعي Database URL داخل المنصة.
+   - اضبطي قواعد الأمان قبل النشر العام.
+4) Google Sheets:
+   - أنشئي Google Apps Script يستقبل POST.
+   - الصقي رابط Web App داخل المنصة.
+5) لا تضعي مفاتيح سرية خاصة داخل ملف عام للطلاب.
+6) استخدمي وضع الطالبة عند مشاركة الرابط، ووضع المعلمة للتحرير فقط.
+
+معرّف المنصة الحالي:
+${platform.online?.platformId||''}
+`;
+  const payload={guide,platform:cloudPayload()};
+  downloadJSON(payload,'حزمة_تجهيز_منصة_منارة_Online.json');
+  toast('تم تنزيل حزمة التجهيز Online');
+}
+
+const __baseRenderSettings=renderSettings;
+renderSettings=function(){
+  const html=__baseRenderSettings();
+  const cert=platform.certificate||{};
+  const adv=`${renderOnlineSettingsPanel()}<div class="advanced-section teacher-only"><h3>📦 النسخ التلقائية والاستقرار</h3><p class="muted">تحتفظ المنصة بآخر 5 نسخ تلقائية، مع مرآة داخل IndexedDB لدعم الملفات الكبيرة والصور.</p><div class="row"><button class="btn secondary" onclick="saveSnapshotToIndexedDB();toast('تم حفظ نسخة في IndexedDB')">حفظ الآن في IndexedDB</button><button class="btn ghost" onclick="exportFullBackup()">تنزيل نسخة احتياطية كاملة</button></div>${renderAutoBackups()}</div>
+  <div class="advanced-section teacher-only"><h3>🎓 إعدادات الشهادة والتقارير</h3><div class="grid3"><div class="field"><label>عنوان الشهادة</label><input id="cert_title" value="${escapeAttr(cert.title||'شهادة تميّز')}"></div><div class="field"><label>مقدمة الشهادة</label><input id="cert_subtitle" value="${escapeAttr(cert.subtitle||'تُمنح هذه الشهادة إلى')}"></div><div class="field"><label>نسبة الإتقان المطلوبة</label><input id="report_pass" type="number" min="0" max="100" value="${Number(platform.report?.passPercent||70)}"></div></div><div class="field"><label>عبارة ختامية</label><input id="cert_footer" value="${escapeAttr(cert.footer||'مع تمنياتنا بدوام التميز والإبداع')}"></div><div class="field"><label>توقيع / اسم المعلمة أو الإدارة</label><input id="cert_signature" value="${escapeAttr(cert.signature||'')}"></div><div class="row"><button class="btn ok" onclick="saveCertificateSettings()">حفظ إعدادات الشهادة</button><button class="btn ghost" onclick="openImpactReport()">معاينة تقرير قياس الأثر</button></div></div>`;
+  return html+adv;
+};
+function saveCertificateSettings(){
+  if(!teacherGuard())return;
+  platform.certificate=platform.certificate||{};
+  platform.certificate.title=document.getElementById('cert_title')?.value||'شهادة تميّز';
+  platform.certificate.subtitle=document.getElementById('cert_subtitle')?.value||'تُمنح هذه الشهادة إلى';
+  platform.certificate.footer=document.getElementById('cert_footer')?.value||'';
+  platform.certificate.signature=document.getElementById('cert_signature')?.value||'';
+  platform.report=platform.report||{};
+  platform.report.passPercent=Number(document.getElementById('report_pass')?.value||70);
+  saveAll();toast('تم حفظ إعدادات الشهادة والتقارير');
+}
+
+
+// تثبيت أسماء الطالبات داخل اللعبة نفسها قبل أي حفظ أو تصدير
+function normalizeStudentName(n){return String(n||'').replace(/\s+/g,' ').trim();}
+function persistStudentsInsideGame(g=currentGame()){
+  if(!g)return;
+  g.students=[...new Set((g.students||[]).map(normalizeStudentName).filter(Boolean))];
+  g.studentsUpdatedAt=new Date().toISOString();
+  g.hasEmbeddedStudents=true;
+}
+const __baseAddStudent=addStudent;
+addStudent=function(){
+  if(!teacherGuard())return;
+  const g=currentGame();
+  const el=document.getElementById('studentName');
+  const n=normalizeStudentName(el?.value);
+  if(!n)return;
+  g.students=g.students||[];
+  if(!g.students.map(normalizeStudentName).includes(n))g.students.push(n);
+  persistStudentsInsideGame(g);
+  saveAll();render();toast('تمت إضافة الطالبة وحفظها داخل هذه اللعبة');
+};
+const __baseRemoveStudent=removeStudent;
+removeStudent=function(name){
+  if(!teacherGuard())return;
+  const g=currentGame();
+  const target=normalizeStudentName(name);
+  g.students=(g.students||[]).filter(s=>normalizeStudentName(s)!==target);
+  persistStudentsInsideGame(g);
+  saveAll();render();toast('تم حذف الاسم من هذه اللعبة');
+};
+const __baseClearStudents=clearStudents;
+clearStudents=function(){
+  if(!teacherGuard())return;
+  if(!confirm('حذف كل أسماء الطالبات من هذه اللعبة؟'))return;
+  const g=currentGame();
+  g.students=[];
+  persistStudentsInsideGame(g);
+  saveAll();render();toast('تم حذف أسماء الطالبات من هذه اللعبة','#ef4444');
+};
+const __baseAddStudentsFromText=addStudentsFromText;
+addStudentsFromText=function(text){
+  if(!teacherGuard())return;
+  const g=currentGame();
+  g.students=g.students||[];
+  const existing=new Set(g.students.map(normalizeStudentName));
+  const names=extractStudentNames(text).map(normalizeStudentName).filter(Boolean);
+  let added=0;
+  names.forEach(n=>{if(!existing.has(n)){g.students.push(n);existing.add(n);added++;}});
+  persistStudentsInsideGame(g);
+  saveAll();render();toast('تمت إضافة '+added+' اسم وحفظها داخل هذه اللعبة، وستخرج معها عند التصدير');
+};
+const __baseExportStandaloneGame=exportStandaloneGame;
+exportStandaloneGame=function(id){
+  const g=games.find(x=>String(x.id)===String(id));
+  if(g){persistStudentsInsideGame(g);saveAll();}
+  return __baseExportStandaloneGame(id);
+};
+const __baseExportGame=exportGame;
+exportGame=function(id){
+  const g=games.find(x=>String(x.id)===String(id));
+  if(g){persistStudentsInsideGame(g);saveAll();}
+  return __baseExportGame(id);
+};
+
+// حماية أدوات التحرير من التشغيل المباشر في وضع الطالبة
+['addGame','copyGame','deleteGame','exportEmbeddedPlatform','importFullBackupFile','newQuestion','duplicateQuestion','deleteOneQuestion','addStudent','removeStudent','clearStudents','savePlatformSettings','saveGameSettings'].forEach(fn=>{
+  if(typeof window[fn]==='function'){
+    const old=window[fn];
+    window[fn]=function(...args){if(!teacherGuard())return;return old.apply(this,args);}
+  }
+});
+
+async function initAdvancedProductLayer(){
+  ensureAdvancedDefaults();
+  const snap=await loadSnapshotFromIndexedDB();
+  if(snap && !localStorage.getItem(STORE_GAMES) && Array.isArray(snap.games)){
+    platform=snap.platform||platform;games=snap.games.map(g=>prepareImportedGame(g));results=Array.isArray(snap.results)?snap.results:[];
+    selectedGameId=games[0]?.id||selectedGameId;
+  }
+  saveSnapshotToIndexedDB();
+}
+
+initAdvancedProductLayer().then(()=>render()).catch(()=>render());
+</script>
+</body>
+</html>
